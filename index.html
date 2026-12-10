@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<!-- [SIG_ID: YADV // ARTEX CTI PUBLICATION & ENFORCEMENT PORTAL] -->
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARTEX (8787/TCP) // INFORME CTI &amp; MATRIZ DE PREVENCIÓN 2026</title>
+  <meta name="description" content="Mapeo global de 2,067 instancias expuestas del framework ARTEX (8787/TCP), variantes operativas, desglose de 32 CVEs y matriz de bloqueo perimetral CIDR /32." />
+  <meta property="og:title" content="ARTEX (8787/TCP) // Informe CTI &amp; Matriz de Prevención 2026" />
+  <meta property="og:description" content="Análisis técnico de 2,067 consolas ARTEX expuestas, arquitectura híbrida LLM, 32 CVEs pasivos y reglas listas para Wazuh, Suricata y Firewall." />
+  <meta property="og:type" content="article" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#08090B',
+            panel: '#111318',
+            panelHover: '#161A22',
+            gridLine: '#222631',
+            amberHud: '#F59E0B',
+            crimsonHud: '#EF4444',
+            cyanHud: '#06B6D4',
+            emeraldHud: '#10B981',
+            mutedText: '#7C8598',
+          },
+          fontFamily: {
+            mono: ['"JetBrains Mono"', 'monospace'],
+            display: ['"Chakra Petch"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      border-radius: 0px !important;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #08090B;
+      color: #E2E8F0;
+      font-family: 'JetBrains Mono', monospace;
+      background-image: 
+        linear-gradient(to right, rgba(34, 38, 49, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(34, 38, 49, 0.35) 1px, transparent 1px),
+        radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.06), transparent 60%);
+      background-size: 32px 32px, 32px 32px, 100% 100%;
+      overflow-x: hidden;
+    }
+
+    .chamfer-sm {
+      clip-path: polygon(
+        8px 0, 100% 0, 
+        100% calc(100% - 8px), calc(100% - 8px) 100%, 
+        0 100%, 0 8px
+      );
+    }
+
+    .chamfer-btn {
+      clip-path: polygon(
+        6px 0, 100% 0, 
+        100% calc(100% - 6px), calc(100% - 6px) 100%, 
+        0 100%, 0 6px
+      );
+    }
+
+    .hud-frame {
+      background: #222631;
+      padding: 1px;
+      clip-path: polygon(
+        14px 0, 100% 0, 
+        100% calc(100% - 14px), calc(100% - 14px) 100%, 
+        0 100%, 0 14px
+      );
+    }
+
+    .hud-frame-inner {
+      background: #111318;
+      clip-path: polygon(
+        13px 0, 100% 0, 
+        100% calc(100% - 13px), calc(100% - 13px) 100%, 
+        0 100%, 0 13px
+      );
+      height: 100%;
+      width: 100%;
+    }
+
+    .hud-frame-amber {
+      background: linear-gradient(135deg, #F59E0B 0%, #222631 35%, #222631 65%, #F59E0B 100%);
+    }
+
+    .hud-frame-crimson {
+      background: linear-gradient(135deg, #EF4444 0%, #222631 40%, #222631 100%);
+    }
+
+    .hud-frame-cyan {
+      background: linear-gradient(135deg, #06B6D4 0%, #222631 40%, #222631 100%);
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #08090B;
+      border-left: 1px solid #222631;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #333A4B;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #F59E0B;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    .animate-pulse-fast {
+      animation: pulse-dot 1.4s infinite;
+    }
+
+    .hud-watermark {
+      position: fixed;
+      bottom: 3.25rem;
+      right: 1.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.35em;
+      color: rgba(245, 158, 11, 0.055);
+      pointer-events: none;
+      user-select: none;
+      z-index: 10;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-amberHud selection:text-obsidian relative">
+
+  <!-- MARCA DE AGUA AMBIENTAL HUD -->
+  <div aria-hidden="true" class="hud-watermark">YADV // TELEMETRY_NODE</div>
+
+  <!-- TOP TACTICAL TELEMETRY BAR -->
+  <div class="border-b border-gridLine bg-obsidian/95 backdrop-blur-sm sticky top-0 z-40">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] tracking-wider uppercase text-mutedText">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-2 text-emeraldHud font-bold">
+          <span class="w-2 h-2 bg-emeraldHud animate-pulse-fast"></span>
+          TLP:CLEAR // CTI RESEARCH PUBLICATION
+        </span>
+        <span class="hidden md:inline text-gridLine">|</span>
+        <span class="hidden md:inline text-slate-400">CORTE: <strong class="text-white">2026-12-10</strong> · UNIVERSO: <strong class="text-amberHud">2,067 INSTANCIAS (:8787)</strong></span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="hidden xl:inline text-cyanHud">DOM: <code class="bg-panel px-1.5 py-0.5 border border-gridLine text-slate-200">-2025233738</code> | FAVICON: <code class="bg-panel px-1.5 py-0.5 border border-gridLine text-slate-200">-1898746557</code></span>
+        <span id="utcClock" class="text-slate-300 tabular-nums font-semibold">UTC 00:00:00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-6 space-y-6 flex-grow">
+
+    <!-- HEADER SECTION -->
+    <header class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-gridLine pb-5">
+      <div>
+        <div class="flex items-center gap-2 text-xs text-amberHud tracking-[0.2em] uppercase font-bold mb-1">
+          <span>[ INFORME DE INTELIGENCIA DE AMENAZAS &amp; DEFENSA PERIMETRAL ]</span>
+          <span class="text-gridLine">//</span>
+          <span>YADV</span>
+        </div>
+        <h1 class="font-display text-2xl sm:text-4xl font-bold uppercase tracking-tight text-white">
+          MAPEO GLOBAL DE INFRAESTRUCTURA <span class="text-amberHud">ARTEX</span> (8787/TCP)
+        </h1>
+        <p class="text-xs sm:text-sm text-mutedText mt-1.5 max-w-4xl leading-relaxed">
+          Análisis técnico de <span class="text-slate-200 font-semibold">2,067 consolas autónomas de pentesting asistido por IA</span> expuestas en Internet, variantes operativas (<span class="text-amberHud">HYDRA, IoT, MailOps</span>), 32 vulnerabilidades pasivas en stack expuesto y matriz de bloqueo CIDR /32.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button onclick="openExportModal('wazuh')" class="chamfer-btn bg-panel hover:bg-panelHover border border-gridLine hover:border-amberHud text-slate-200 px-3.5 py-2.5 text-xs font-semibold uppercase tracking-wider transition flex items-center gap-2 cursor-pointer">
+          <span class="w-1.5 h-1.5 bg-amberHud"></span>
+          Exportar Wazuh CDB
+        </button>
+        <button onclick="openExportModal('suricata')" class="chamfer-btn bg-panel hover:bg-panelHover border border-gridLine hover:border-cyanHud text-slate-200 px-3.5 py-2.5 text-xs font-semibold uppercase tracking-wider transition flex items-center gap-2 cursor-pointer">
+          <span class="w-1.5 h-1.5 bg-cyanHud"></span>
+          Reglas Suricata
+        </button>
+        <button onclick="downloadCSV()" class="chamfer-btn bg-amberHud hover:bg-amber-400 text-obsidian px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition flex items-center gap-2 cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
+          Descargar CSV
+        </button>
+      </div>
+    </header>
+
+    <!-- CONTEXT & OSINT DISCLAIMER BANNER -->
+    <div class="bg-panel border-l-4 border-amberHud border-y border-r border-gridLine px-4 py-3 text-xs text-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div>
+        <strong class="text-amberHud uppercase tracking-wider">NOTA DE CONTEXTO (OSINT / TLP:CLEAR):</strong>
+        La inclusión de una IP o rango en este inventario indica exposición pasiva detectada en <code class="text-slate-200">8787/TCP</code> y no implica atribución maliciosa absoluta; puede corresponder tanto a entornos de auditoría mal configurados como a nodos operados por terceros. Correlacionar con telemetría propia antes de aplicar bloqueos definitivos.
+      </div>
+    </div>
+
+    <!-- KPI METRIC STRIP (4 CARDS) -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div class="hud-frame hud-frame-amber">
+        <div class="hud-frame-inner p-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-[11px] uppercase tracking-wider text-mutedText">
+            <span>01 // SUPERFICIE GLOBAL ARTEX</span>
+            <span class="text-amberHud font-bold">99.95% SIN AUTH</span>
+          </div>
+          <div class="my-3 flex items-baseline gap-3">
+            <span class="text-3xl sm:text-4xl font-bold text-white tabular-nums">2,067</span>
+            <span class="text-xs text-slate-400">nodos activos (<strong class="text-emeraldHud">2,066</strong> HTTP 200)</span>
+          </div>
+          <div class="text-[11px] text-mutedText border-t border-gridLine pt-2 flex justify-between">
+            <span>FAVICON: -1898746557 (84.9%)</span>
+            <span class="text-amberHud">44 PAÍSES</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-frame hud-frame-crimson">
+        <div class="hud-frame-inner p-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-[11px] uppercase tracking-wider text-mutedText">
+            <span>02 // CONCENTRACIÓN GEOGRÁFICA</span>
+            <span class="text-crimsonHud font-bold">#1 ESTADOS UNIDOS</span>
+          </div>
+          <div class="my-3 flex items-baseline gap-3">
+            <span class="text-3xl sm:text-4xl font-bold text-crimsonHud tabular-nums">38.1%</span>
+            <span class="text-xs text-slate-400"><strong class="text-white">785</strong> US · <strong class="text-white">355</strong> HK · <strong class="text-white">294</strong> ES</span>
+          </div>
+          <div class="text-[11px] text-mutedText border-t border-gridLine pt-2 flex justify-between">
+            <span>CN: 184 | KR: 71 | DE: 65</span>
+            <span class="text-slate-300">LATAM: 32</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-frame">
+        <div class="hud-frame-inner p-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-[11px] uppercase tracking-wider text-mutedText">
+            <span>03 // COBERTURA MATRIZ BLOQUEO</span>
+            <span class="text-amberHud font-bold">CIDR + /32</span>
+          </div>
+          <div class="my-3 flex items-baseline gap-3">
+            <span id="kpiCoveredNodes" class="text-3xl sm:text-4xl font-bold text-white tabular-nums">168</span>
+            <span class="text-xs text-slate-400">nodos en <strong id="kpiTotalRules" class="text-amberHud">44</strong> reglas curadas</span>
+          </div>
+          <div class="text-[11px] text-mutedText border-t border-gridLine pt-2 flex justify-between">
+            <span>7 RANGOS CIDR (/24-/29)</span>
+            <span class="text-amberHud">37 HOSTS /32</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-frame hud-frame-cyan">
+        <div class="hud-frame-inner p-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-[11px] uppercase tracking-wider text-mutedText">
+            <span>04 // STACK BACKEND EXPUESTO</span>
+            <span class="text-cyanHud font-bold">HAS_VULN: 26</span>
+          </div>
+          <div class="my-3 flex items-baseline gap-3">
+            <span class="text-3xl sm:text-4xl font-bold text-cyanHud tabular-nums">32</span>
+            <span class="text-xs text-slate-400">CVEs en <strong class="text-white">Nginx</strong> (22) y <strong class="text-white">Python</strong> (4)</span>
+          </div>
+          <div class="text-[11px] text-mutedText border-t border-gridLine pt-2 flex justify-between">
+            <span>BaseHTTP / aiohttp SIN PROXY</span>
+            <span class="text-cyanHud">ALTA FIDELIDAD</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TACTICAL SECTION NAVIGATION TABS -->
+    <nav class="bg-panel border border-gridLine p-2 flex flex-wrap items-center gap-2 text-xs">
+      <button onclick="switchMainView('all')" id="nav-all" class="main-nav-btn chamfer-btn bg-amberHud text-obsidian font-bold px-3.5 py-2 uppercase tracking-wider cursor-pointer">
+        [00] VISTA INTEGRAL
+      </button>
+      <button onclick="switchMainView('report')" id="nav-report" class="main-nav-btn chamfer-btn bg-obsidian border border-gridLine text-slate-300 hover:border-amberHud px-3.5 py-2 uppercase tracking-wider cursor-pointer">
+        [01] INFORME &amp; METODOLOGÍA
+      </button>
+      <button onclick="switchMainView('matrix')" id="nav-matrix" class="main-nav-btn chamfer-btn bg-obsidian border border-gridLine text-slate-300 hover:border-amberHud px-3.5 py-2 uppercase tracking-wider cursor-pointer">
+        [02] MATRIZ DE BLOQUEOS (44 IOCs)
+      </button>
+      <button onclick="switchMainView('cves')" id="nav-cves" class="main-nav-btn chamfer-btn bg-obsidian border border-gridLine text-slate-300 hover:border-cyanHud px-3.5 py-2 uppercase tracking-wider cursor-pointer">
+        [03] ANÁLISIS DE CVEs (32)
+      </button>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 1: INFORME TÉCNICO, METODOLOGÍA, GEO Y VARIANTES               -->
+    <!-- ===================================================================== -->
+    <div id="section-report" class="space-y-6">
+      
+      <!-- GLOBAL SHODAN FACET DISTRIBUTION BAR -->
+      <section class="hud-frame">
+        <div class="hud-frame-inner p-4 sm:p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 bg-amberHud"></span>
+              <h2 class="font-display text-sm sm:text-base font-bold uppercase tracking-wider text-white">
+                DISTRIBUCIÓN GEOGRÁFICA GLOBAL (2,060 GEOLOCALIZADOS EN 44 PAÍSES)
+              </h2>
+            </div>
+            <span class="text-[11px] text-mutedText uppercase">Clic en un país para filtrar IOCs en la matriz</span>
+          </div>
+
+          <div class="w-full h-3 bg-obsidian border border-gridLine flex overflow-hidden mb-3">
+            <div style="width: 38.1%" class="bg-crimsonHud h-full" title="Estados Unidos (US): 785 (38.1%)"></div>
+            <div style="width: 17.2%" class="bg-amberHud h-full" title="Hong Kong (HK): 355 (17.2%)"></div>
+            <div style="width: 14.3%" class="bg-cyanHud h-full" title="España (ES): 294 (14.3%)"></div>
+            <div style="width: 8.9%" class="bg-emeraldHud h-full" title="China (CN): 184 (8.9%)"></div>
+            <div style="width: 3.4%" class="bg-indigo-500 h-full" title="Corea del Sur (KR): 71 (3.4%)"></div>
+            <div style="width: 3.2%" class="bg-purple-500 h-full" title="Alemania (DE): 65 (3.2%)"></div>
+            <div style="width: 3.1%" class="bg-pink-500 h-full" title="Japón (JP): 63 (3.1%)"></div>
+            <div style="width: 2.1%" class="bg-teal-400 h-full" title="Singapur (SG): 44 (2.1%)"></div>
+            <div style="width: 9.7%" class="bg-slate-500 h-full" title="Resto del mundo (36 países): 199 (9.7%)"></div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-12 gap-2 text-[11px]" id="countryTelemetryGrid"></div>
+        </div>
+      </section>
+
+      <!-- ARCHITECTURE & VARIANTS GRID -->
+      <section class="grid grid-cols-1 xl:grid-cols-2 gap-5">
+        
+        <!-- LEFT: ARQUITECTURA DE DESPLIEGUE & VALIDACIÓN TELEMÉTRICA -->
+        <div class="hud-frame">
+          <div class="hud-frame-inner p-5 flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-[10px] text-amberHud uppercase tracking-widest font-bold block">01 // ARQUITECTURA HÍBRIDA &amp; VALIDACIÓN TELEMÉTRICA</span>
+              <h3 class="font-display text-lg font-bold text-white uppercase tracking-wide mt-0.5">
+                PLANO DE EJECUCIÓN EFÍMERA VS. INFERENCIA LLM
+              </h3>
+              <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                El análisis de infraestructura confirma una separación estricta entre los nodos de ejecución expuestos en <code class="text-amberHud">8787/TCP</code> y la capacidad de cómputo de lenguaje, permitiendo desplegar bloques enteros en serie a bajo costo mientras se filtran falsos positivos de bordes CDN (<span class="text-slate-200">Wangsu / ChinaNetCenter</span>).
+              </p>
+            </div>
+
+            <div class="space-y-2 text-[11px]">
+              <div class="bg-obsidian border border-gridLine p-3">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-amberHud font-bold uppercase">01. Nodos de Orquestación (VPS CPU Efímeros)</span>
+                  <span class="text-[10px] text-mutedText">2–4 vCPU // 8787/TCP</span>
+                </div>
+                <p class="text-slate-400 leading-relaxed">
+                  Contenedores ligeros en VPS elásticos (<span class="text-slate-200">Cogent, Netminders, OVH, Vultr</span>) que alojan el frontend Next.js (<code class="text-cyanHud">_next/static</code>) y ejecutan herramientas ofensivas de red (<code class="text-slate-200">nmap, nuclei, sqlmap</code>) con alta rotación de IP.
+                </p>
+              </div>
+
+              <div class="bg-obsidian border border-gridLine p-3">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-cyanHud font-bold uppercase">02. Plano de Inferencia (GPUs Elásticas &amp; Relays)</span>
+                  <span class="text-[10px] text-mutedText">vLLM / Ollama / One-API</span>
+                </div>
+                <p class="text-slate-400 leading-relaxed">
+                  Un único clúster GPU elástico con modelos abiertos sin restricciones (<span class="text-slate-200">Qwen2.5-Coder, DeepSeek</span>) o gateways de balanceo (<code class="text-slate-200">LiteLLM / New-API</code> en puertos <code class="text-slate-200">3000/4096/9000</code>) alimenta decenas de nodos ARTEX en paralelo.
+                </p>
+              </div>
+
+              <div class="bg-obsidian border border-gridLine p-3">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-emeraldHud font-bold uppercase">03. Correlación de Huellas Criptográficas</span>
+                  <span class="text-[10px] text-mutedText">99.95% HTTP 200 OK</span>
+                </div>
+                <p class="text-slate-400 leading-relaxed">
+                  Validación cruzada mediante hash de Favicon oficial (<code class="text-amberHud">-1898746557</code>, presente en el <strong class="text-white">84.9%</strong>) y firma estructural del árbol DOM Next.js (<code class="text-cyanHud">-2025233738</code>, <strong class="text-white">77.8%</strong>), descartando respuestas <code class="text-slate-200">400 Bad Request</code> de nodos caché CDN.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: VARIANTES Y FORKS DETECTADOS -->
+        <div class="hud-frame">
+          <div class="hud-frame-inner p-5 flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-[10px] text-cyanHud uppercase tracking-widest font-bold block">02 // ECOSISTEMA DE FORKS Y MÓDULOS</span>
+              <h3 class="font-display text-lg font-bold text-white uppercase tracking-wide mt-0.5">
+                VARIANTES ESPECIALIZADAS &amp; DISTRIBUCIÓN LINGÜÍSTICA
+              </h3>
+              <p class="text-xs text-slate-400 mt-1">
+                Idiomas base: Chino Simplificado (<strong class="text-white">1,536</strong>), Coreano (<strong class="text-white">286</strong>) e Inglés (<strong class="text-white">217</strong>). El análisis de títulos reveló bifurcaciones especializadas:
+              </p>
+            </div>
+
+            <div class="border border-gridLine bg-obsidian overflow-x-auto">
+              <table class="w-full text-left border-collapse text-[11px]">
+                <thead>
+                  <tr class="border-b border-gridLine text-mutedText uppercase">
+                    <th class="py-2 px-3">Variante / Título</th>
+                    <th class="py-2 px-3 text-center">Nodos</th>
+                    <th class="py-2 px-3">Perfil Operativo Inferido</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gridLine">
+                  <tr>
+                    <td class="py-2 px-3 text-amberHud font-semibold">ARTEX-HYDRA：自主渗透与自适应编排控制台</td>
+                    <td class="py-2 px-3 text-center text-white font-bold">1</td>
+                    <td class="py-2 px-3 text-slate-300">Orquestación adaptativa multi-agente</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-3 text-cyanHud font-semibold">ARTEX-IOT — IoT 固件漏洞挖掘控制台</td>
+                    <td class="py-2 px-3 text-center text-white font-bold">1</td>
+                    <td class="py-2 px-3 text-slate-300">Extracción y auditoría de firmware IoT</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-3 text-crimsonHud font-semibold">ARTEX — mailops 控制台</td>
+                    <td class="py-2 px-3 text-center text-white font-bold">2</td>
+                    <td class="py-2 px-3 text-slate-300">Operaciones de correo / campañas phishing</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-3 text-emeraldHud font-semibold">GOPHER-ARTEX 1.0</td>
+                    <td class="py-2 px-3 text-center text-white font-bold">1</td>
+                    <td class="py-2 px-3 text-slate-300">Implementación o wrapper en Go</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-3 text-slate-200 font-semibold">ARTEX-Pro / ARTEX ProMax</td>
+                    <td class="py-2 px-3 text-center text-white font-bold">3</td>
+                    <td class="py-2 px-3 text-slate-300">Compilaciones modificadas privadas</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-3 text-slate-200 font-semibold">ARTEX · 访问验证 / ARTEX Restricted</td>
+                    <td class="py-2 px-3 text-center text-white font-bold">3</td>
+                    <td class="py-2 px-3 text-slate-300">Instancias con validación previa de acceso</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 2: MATRIZ INTERACTIVA DE PREVENCIÓN Y BLOQUEOS DE IOCs         -->
+    <!-- ===================================================================== -->
+    <div id="section-matrix" class="space-y-4">
+      <div class="flex items-center justify-between border-b border-gridLine pb-2">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 bg-crimsonHud"></span>
+          <h2 class="font-display text-lg font-bold uppercase tracking-wider text-white">
+            MATRIZ OPERATIVA DE PREVENCIÓN Y BLOQUEOS (CIDR VPS + HOSTS /32)
+          </h2>
+        </div>
+        <span class="text-[11px] text-mutedText hidden sm:inline">REGLA CLOUD: BLOQUEO ESTRICTO /32 · REGLA VPS: BLOQUEO CIDR</span>
+      </div>
+
+      <!-- FILTER & SEARCH CONTROL BAR -->
+      <section class="bg-panel border border-gridLine p-4 space-y-3">
+        <div class="flex flex-col lg:flex-row gap-3 justify-between">
+          <div class="relative flex-grow max-w-xl">
+            <span class="absolute inset-y-0 left-3 flex items-center text-amberHud text-xs font-bold">&gt;_</span>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="BUSCAR IP, RANGO CIDR, CVE, STACK (NGINX / PYTHON), PROVEEDOR O PAÍS..."
+              class="w-full bg-obsidian border border-gridLine focus:border-amberHud text-xs text-white pl-9 pr-8 py-2.5 outline-none placeholder:text-mutedText uppercase"
+            />
+            <button id="clearSearchBtn" onclick="resetFilters()" class="hidden absolute inset-y-0 right-2.5 flex items-center text-mutedText hover:text-white text-xs cursor-pointer">
+              [X]
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5 text-[11px]" id="levelFilters">
+            <span class="text-mutedText uppercase mr-1 font-semibold">POLÍTICA:</span>
+            <button data-level="ALL" class="filter-level-btn chamfer-btn bg-amberHud text-obsidian font-bold px-3 py-1.5 uppercase cursor-pointer">TODOS</button>
+            <button data-level="CRITICO" class="filter-level-btn chamfer-btn bg-obsidian border border-gridLine text-slate-300 hover:border-crimsonHud px-3 py-1.5 uppercase cursor-pointer">NIVEL 1 - CRÍTICO</button>
+            <button data-level="BLOQUEO CIDR" class="filter-level-btn chamfer-btn bg-obsidian border border-gridLine text-slate-300 hover:border-amberHud px-3 py-1.5 uppercase cursor-pointer">BLOQUEO CIDR</button>
+            <button data-level="BLOQUEO /32" class="filter-level-btn chamfer-btn bg-obsidian border border-gridLine text-slate-300 hover:border-amberHud px-3 py-1.5 uppercase cursor-pointer">BLOQUEO /32</button>
+            <button data-level="MONITOREO /32" class="filter-level-btn chamfer-btn bg-obsidian border border-gridLine text-slate-300 hover:border-cyanHud px-3 py-1.5 uppercase cursor-pointer">MONITOREO /32</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-gridLine text-[11px]">
+          <div class="flex flex-wrap items-center gap-1.5" id="regionFilters">
+            <span class="text-mutedText uppercase mr-1 font-semibold">REGIÓN / PAÍS:</span>
+            <button data-region="ALL" class="filter-region-btn chamfer-btn bg-slate-200 text-obsidian font-bold px-2.5 py-1 uppercase cursor-pointer">GLOBAL (ALL)</button>
+            <button data-region="US" class="filter-region-btn chamfer-btn bg-obsidian border border-gridLine text-slate-300 hover:border-amberHud px-2.5 py-1 uppercase cursor-pointer">US // EE.UU.</button>
+            <button data-region="CA" class="filter-region-btn chamfer-btn bg-obsidian border border-gridLine text-slate-300 hover:border-amberHud px-2.5 py-1 uppercase cursor-pointer">CA // CANADÁ</button>
+            <button data-region="CN" class="filter-region-btn chamfer-btn bg-obsidian border border-gridLine text-slate-300 hover:border-amberHud px-2.5 py-1 uppercase cursor-pointer">CN / HK // CHINA</button>
+            <button data-region="EU" class="filter-region-btn chamfer-btn bg-obsidian border border-gridLine text-slate-300 hover:border-amberHud px-2.5 py-1 uppercase cursor-pointer">EU // ES · DE · FR · NL · GB · UA</button>
+            <button data-region="APAC" class="filter-region-btn chamfer-btn bg-obsidian border border-gridLine text-slate-300 hover:border-amberHud px-2.5 py-1 uppercase cursor-pointer">APAC // KR · JP · SG · AU</button>
+          </div>
+          <div class="text-mutedText">
+            MOSTRANDO <span id="visibleCount" class="text-amberHud font-bold tabular-nums">44</span> DE <span id="totalCount" class="text-white tabular-nums">44</span> REGISTROS VALIDADOS
+          </div>
+        </div>
+      </section>
+
+      <!-- MAIN TACTICAL IOC DATA TABLE -->
+      <section class="border border-gridLine bg-panel overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-obsidian border-b border-gridLine text-[11px] uppercase tracking-wider text-mutedText">
+                <th class="py-3 px-4 font-semibold">Estado / Acción</th>
+                <th class="py-3 px-4 font-semibold">IP / Rango CIDR</th>
+                <th class="py-3 px-4 font-semibold">Máscara / Nodos</th>
+                <th class="py-3 px-4 font-semibold">País</th>
+                <th class="py-3 px-4 font-semibold">Proveedor / ASN</th>
+                <th class="py-3 px-4 font-semibold">Stack, CVEs y Telemetría ARTEX</th>
+                <th class="py-3 px-4 font-semibold text-right">Control Operativo</th>
+              </tr>
+            </thead>
+            <tbody id="iocTableBody" class="divide-y divide-gridLine text-xs"></tbody>
+          </table>
+        </div>
+        <div id="emptyState" class="hidden p-10 text-center text-mutedText text-xs uppercase tracking-wider">
+          [ ! ] NINGÚN INDICADOR COINCIDE CON LOS FILTROS ACTUALES — <button onclick="resetFilters()" class="text-amberHud underline cursor-pointer">RESTABLECER MATRIZ</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 3: ANÁLISIS EXHAUSTIVO DE LAS 32 VULNERABILIDADES (CVEs)       -->
+    <!-- ===================================================================== -->
+    <div id="section-cves" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gridLine pb-2">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 bg-cyanHud"></span>
+          <h2 class="font-display text-lg font-bold uppercase tracking-wider text-white">
+            DESGLOSE TÉCNICO DE LAS 32 VULNERABILIDADES DETECTADAS (SHODAN HAS_VULN:TRUE)
+          </h2>
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-[11px]" id="cveFilterBtns">
+          <button data-cve-cat="ALL" class="cve-cat-btn chamfer-btn bg-cyanHud text-obsidian font-bold px-2.5 py-1 uppercase cursor-pointer">TODAS (32)</button>
+          <button data-cve-cat="NGINX" class="cve-cat-btn chamfer-btn bg-obsidian border border-gridLine text-slate-300 hover:border-cyanHud px-2.5 py-1 uppercase cursor-pointer">NGINX / TLS (4)</button>
+          <button data-cve-cat="RCE" class="cve-cat-btn chamfer-btn bg-obsidian border border-gridLine text-slate-300 hover:border-crimsonHud px-2.5 py-1 uppercase cursor-pointer">PYTHON RCE / UAF (7)</button>
+          <button data-cve-cat="DOS" class="cve-cat-btn chamfer-btn bg-obsidian border border-gridLine text-slate-300 hover:border-amberHud px-2.5 py-1 uppercase cursor-pointer">DOS / OOM (9)</button>
+          <button data-cve-cat="INJ" class="cve-cat-btn chamfer-btn bg-obsidian border border-gridLine text-slate-300 hover:border-emeraldHud px-2.5 py-1 uppercase cursor-pointer">BYPASS / INYECCIÓN (12)</button>
+        </div>
+      </div>
+
+      <section class="border border-gridLine bg-panel overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-obsidian border-b border-gridLine text-[11px] uppercase tracking-wider text-mutedText">
+                <th class="py-3 px-4 font-semibold">Identificador CVE</th>
+                <th class="py-3 px-4 font-semibold text-center">Hosts</th>
+                <th class="py-3 px-4 font-semibold">Severidad CVSS</th>
+                <th class="py-3 px-4 font-semibold">Componente / Vector</th>
+                <th class="py-3 px-4 font-semibold">Descripción Técnica e Impacto en Despliegues ARTEX</th>
+              </tr>
+            </thead>
+            <tbody id="cveTableBody" class="divide-y divide-gridLine text-xs"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- BOTTOM OPERATIONAL TRIAGE & SIEM RULES PANEL                          -->
+    <!-- ===================================================================== -->
+    <section class="hud-frame">
+      <div class="hud-frame-inner p-5 flex flex-col justify-between space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[10px] text-amberHud uppercase tracking-widest font-bold block">DETECCIÓN ACTIVA EN RED Y SIEM (PUBLICATION RULESET)</span>
+            <h3 class="font-display text-lg font-bold text-white uppercase tracking-wide">
+              FIRMAS SURICATA IDS &amp; LISTA CDB WAZUH
+            </h3>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="copyTextBlock('suricataBlock')" class="chamfer-btn bg-obsidian hover:bg-panelHover border border-gridLine hover:border-amberHud text-amberHud px-3 py-1.5 text-[11px] font-bold uppercase cursor-pointer">
+              COPIAR SURICATA
+            </button>
+            <button onclick="openExportModal('wazuh')" class="chamfer-btn bg-obsidian hover:bg-panelHover border border-gridLine hover:border-emeraldHud text-emeraldHud px-3 py-1.5 text-[11px] font-bold uppercase cursor-pointer">
+              VER CDB COMPLETA
+            </button>
+          </div>
+        </div>
+
+        <pre id="suricataBlock" class="bg-obsidian border border-gridLine p-3.5 text-[11px] text-slate-300 overflow-x-auto leading-relaxed"><code># 1. Detección de tráfico saliente hacia el puerto por defecto de consolas ARTEX (8787/TCP)
+alert tcp $HOME_NET any -&gt; $EXTERNAL_NET 8787 (msg:"ARTEX // Conexion Saliente hacia Puerto Default C2 (8787)"; flow:established,to_server; threshold:type limit, track by_src, count 1, seconds 300; classtype:trojan-activity; sid:9100879; rev:1;)
+
+# 2. Detección de interfaz web ARTEX (Frontend Next.js / Variantes HYDRA, IoT, MailOps)
+alert tcp any any -&gt; $HOME_NET any (msg:"ARTEX // Deteccion de Interfaz Web o Sonda Framework ARTEX"; flow:established,to_client; content:"ARTEX"; nocase; content:"_next/static"; distance:0; classtype:attempted-recon; sid:9100878; rev:1;)</code></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-gridLine bg-obsidian mt-8 py-4 px-4 sm:px-6 text-[11px] text-mutedText relative z-20">
+    <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <span>ARTEX THREAT INTELLIGENCE REPORT &amp; PREVENTION MATRIX // CORTE 2026.12.10</span>
+        <span class="text-slate-700/70 select-none tracking-widest text-[10px]">[SIG_ID: YADV]</span>
+      </div>
+      <div class="text-slate-400">USO EXCLUSIVO SOC / BLUE TEAM / CTI RESEARCH (N=2,067)</div>
+    </div>
+  </footer>
+
+  <!-- EXPORT MODAL -->
+  <div id="exportModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="hud-frame hud-frame-amber max-w-3xl w-full">
+      <div class="hud-frame-inner p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between border-b border-gridLine pb-3">
+          <div>
+            <span id="modalSubtitle" class="text-[10px] text-amberHud uppercase tracking-widest font-bold block">EXPORTACIÓN DE REGLAS</span>
+            <h3 id="modalTitle" class="font-display text-xl font-bold text-white uppercase">WAZUH CDB LIST // ARTEX-IOCS</h3>
+          </div>
+          <button onclick="closeExportModal()" class="chamfer-btn bg-obsidian border border-gridLine hover:border-crimsonHud text-slate-300 hover:text-crimsonHud px-3 py-1.5 text-xs font-bold uppercase cursor-pointer">
+            [ ESC / CERRAR ]
+          </button>
+        </div>
+
+        <div class="flex flex-wrap gap-2 text-[11px]">
+          <button onclick="switchModalTab('wazuh')" id="tabWazuh" class="chamfer-btn bg-amberHud text-obsidian font-bold px-3 py-1.5 uppercase cursor-pointer">Wazuh CDB List</button>
+          <button onclick="switchModalTab('firewall')" id="tabFirewall" class="chamfer-btn bg-obsidian border border-gridLine text-slate-300 px-3 py-1.5 uppercase cursor-pointer">Firewall / pfSense / MikroTik</button>
+          <button onclick="switchModalTab('suricata')" id="tabSuricata" class="chamfer-btn bg-obsidian border border-gridLine text-slate-300 px-3 py-1.5 uppercase cursor-pointer">Suricata IP Dataset</button>
+        </div>
+
+        <p id="modalDesc" class="text-xs text-mutedText">
+          Copia este contenido en <code class="text-slate-200">/var/ossec/etc/lists/artex-iocs</code> y compila con <code class="text-amberHud">wazuh-makelists</code>.
+        </p>
+
+        <textarea id="exportTextarea" readonly rows="12" class="w-full bg-obsidian border border-gridLine p-3 text-xs text-emeraldHud font-mono outline-none resize-none"></textarea>
+
+        <div class="flex justify-end gap-3 pt-2">
+          <button onclick="copyExportTextarea()" class="chamfer-btn bg-amberHud hover:bg-amber-400 text-obsidian font-bold px-4 py-2 text-xs uppercase tracking-wider cursor-pointer">
+            COPIAR AL PORTAPAPELES
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden chamfer-sm bg-panel border-l-4 border-amberHud text-white px-4 py-3 text-xs shadow-2xl">
+    <div class="font-bold text-amberHud uppercase tracking-wider text-[10px]">SISTEMA // CONFIRMACIÓN</div>
+    <div id="toastMsg" class="mt-0.5 text-slate-200">Copiado al portapapeles</div>
+  </div>
+
+  <script>
+    // 1. Facetas globales de Shodan (2,060 geolocalizados)
+    const globalShodanCountries = [
+      { code: "US", name: "Estados Unidos", count: 785, highlight: true },
+      { code: "HK", name: "Hong Kong", count: 355, highlight: false },
+      { code: "ES", name: "España", count: 294, highlight: false },
+      { code: "CN", name: "China", count: 184, highlight: false },
+      { code: "KR", name: "Corea del Sur", count: 71, highlight: false },
+      { code: "DE", name: "Alemania", count: 65, highlight: false },
+      { code: "JP", name: "Japón", count: 63, highlight: false },
+      { code: "SG", name: "Singapur", count: 44, highlight: false },
+      { code: "BR", name: "Brasil", count: 24, highlight: false },
+      { code: "NL", name: "Países Bajos", count: 23, highlight: false },
+      { code: "GB", name: "Reino Unido", count: 21, highlight: false },
+      { code: "CA", name: "Canadá", count: 15, highlight: false }
+    ];
+
+    // 2. Matriz curada de 44 IOCs (7 CIDR VPS = 131 nodos + 37 Hosts /32 = 168 nodos cubiertos)
+    const iocDataset = [
+      { id: 1, ip: "38.11.173.0/24", mask: "/24", nodes: 85, country: "US", countryName: "Estados Unidos", region: "US", provider: "Cogent / VPS Hosting", policy: "BLOQUEO CIDR", severity: "CRITICO", status: "BLOQUEADO", signature: "Despliegue masivo en serie (85 nodos) // Puerto 8787 + 1 servicio" },
+      { id: 2, ip: "38.11.56.64/27", mask: "/27", nodes: 20, country: "US", countryName: "Estados Unidos", region: "US", provider: "Cogent / VPS Hosting", policy: "BLOQUEO CIDR", severity: "CRITICO", status: "BLOQUEADO", signature: "Bloque contiguo .65–.84 // DOM Hash -2025233738 (_next/static)" },
+      { id: 3, ip: "199.167.138.0/24", mask: "/24", nodes: 7, country: "CA", countryName: "Canadá", region: "CA", provider: "Netminders Server Hosting", policy: "BLOQUEO CIDR", severity: "CRITICO", status: "BLOQUEADO", signature: "Cluster Toronto (.66,.95,.112,.128,.167,.224,.230) // nginx/1.24.0 (CVE-2023-44487)" },
+      { id: 4, ip: "38.11.221.0/24", mask: "/24", nodes: 6, country: "US", countryName: "Estados Unidos", region: "US", provider: "Cogent / VPS Hosting", policy: "BLOQUEO CIDR", severity: "CRITICO", status: "BLOQUEADO", signature: "Subred de rotación rápida (.1, .2, .3, .5, .7, .10) // Port 8787" },
+      { id: 5, ip: "23.224.79.104/29", mask: "/29", nodes: 4, country: "US", countryName: "Estados Unidos", region: "US", provider: "QuadraNet / VPS", policy: "BLOQUEO CIDR", severity: "CRITICO", status: "BLOQUEADO", signature: "Solapamiento doble filtro (.106, .108, .109, .110) // Next.js ARTEX" },
+      { id: 6, ip: "23.248.203.120/29", mask: "/29", nodes: 5, country: "US", countryName: "Estados Unidos", region: "US", provider: "US VPS Hosting Block", policy: "BLOQUEO CIDR", severity: "CRITICO", status: "BLOQUEADO", signature: "Bloque consecutivo (.122–.126) // Consola ARTEX :8787" },
+      { id: 7, ip: "5.39.46.32/29", mask: "/29", nodes: 4, country: "FR", countryName: "Francia", region: "EU", provider: "OVH SAS (AS16276)", policy: "BLOQUEO CIDR", severity: "CRITICO", status: "BLOQUEADO", signature: "Cluster OVH (.33, .34, .37, .40) // Consola ARTEX :8787" },
+      { id: 8, ip: "14.103.211.223", mask: "/32", nodes: 1, country: "CN", countryName: "China", region: "CN", provider: "Beijing Volcano Engine (ByteDance)", policy: "BLOQUEO /32", severity: "CRITICO", status: "BLOQUEADO", signature: "Stack Expuesto: BaseHTTP/0.6 Python/3.12.14 (Sin Proxy) // CVE-2026-6100, CVE-2026-4519" },
+      { id: 9, ip: "38.60.125.224", mask: "/32", nodes: 1, country: "US", countryName: "Estados Unidos", region: "US", provider: "KURUN CLOUD INC", policy: "BLOQUEO /32", severity: "CRITICO", status: "BLOQUEADO", signature: "Stack Expuesto: Python/3.12 aiohttp/3.14.5 // Título: ARTEX 控制台" },
+      { id: 10, ip: "140.245.75.0", mask: "/32", nodes: 1, country: "KR", countryName: "Corea del Sur", region: "APAC", provider: "Oracle Cloud (Chuncheon)", policy: "BLOQUEO /32", severity: "CRITICO", status: "BLOQUEADO", signature: "Stack Expuesto: BaseHTTP/0.6 Python/3.11.2 // Título KR: ARTEX: 자율 침투 테스트 콘솔" },
+      { id: 11, ip: "170.9.8.186", mask: "/32", nodes: 1, country: "US", countryName: "Estados Unidos", region: "US", provider: "Oracle Cloud (Austin)", policy: "BLOQUEO /32", severity: "CRITICO", status: "BLOQUEADO", signature: "Stack Expuesto: BaseHTTP/0.6 Python/3.12.3 // HTML 14,815B estándar" },
+      { id: 12, ip: "104.233.207.12", mask: "/32", nodes: 1, country: "US", countryName: "Estados Unidos", region: "US", provider: "PEG TECH INC (San Jose)", policy: "BLOQUEO /32", severity: "CRITICO", status: "BLOQUEADO", signature: "Stack Expuesto: nginx/1.18.0 (Ubuntu) // CVE-2021-23017, CVE-2021-3618, CVE-2023-44487" },
+      { id: 13, ip: "167.254.242.38", mask: "/32", nodes: 1, country: "US", countryName: "Estados Unidos", region: "US", provider: "Prinode AB (Richardson)", policy: "BLOQUEO /32", severity: "CRITICO", status: "BLOQUEADO", signature: "Stack Expuesto: nginx/1.18.0 + Let's Encrypt // Título EN: Autonomous Penetration Testing Console" },
+      { id: 14, ip: "180.76.245.254", mask: "/32", nodes: 1, country: "CN", countryName: "China", region: "CN", provider: "Baidu Netcom (Beijing)", policy: "BLOQUEO /32", severity: "ALTO", status: "BLOQUEADO", signature: "Stack Expuesto: nginx/1.24.0 (Ubuntu) // CVE-2023-44487, CVE-2025-23419" },
+      { id: 15, ip: "59.110.170.234", mask: "/32", nodes: 1, country: "CN", countryName: "China", region: "CN", provider: "Aliyun Computing (Beijing)", policy: "BLOQUEO /32", severity: "ALTO", status: "BLOQUEADO", signature: "Stack Expuesto: nginx/1.24.0 // CVE-2023-44487, CVE-2025-23419" },
+      { id: 16, ip: "117.72.220.70", mask: "/32", nodes: 1, country: "CN", countryName: "China", region: "CN", provider: "JD Cloud / Jingdong (Beijing)", policy: "BLOQUEO /32", severity: "ALTO", status: "BLOQUEADO", signature: "Stack Expuesto: nginx/1.24.0 (Ubuntu) // HTML 14,815B estándar" },
+      { id: 17, ip: "103.39.78.39", mask: "/32", nodes: 1, country: "HK", countryName: "Hong Kong", region: "CN", provider: "HONG KONG ALPHA INTL LTD", policy: "BLOQUEO /32", severity: "ALTO", status: "BLOQUEADO", signature: "Stack Expuesto: nginx/1.24.0 (Ubuntu) // CVE-2023-44487, CVE-2025-23419" },
+      { id: 18, ip: "165.154.43.159", mask: "/32", nodes: 1, country: "HK", countryName: "Hong Kong", region: "CN", provider: "UCLOUD INFORMATION TECH (HK)", policy: "BLOQUEO /32", severity: "ALTO", status: "BLOQUEADO", signature: "Stack Expuesto: nginx/1.24.0 (Ubuntu) // CVE-2023-44487, CVE-2025-23419" },
+      { id: 19, ip: "182.237.2.35", mask: "/32", nodes: 1, country: "HK", countryName: "Hong Kong", region: "CN", provider: "Cloudie Limited (HK)", policy: "BLOQUEO /32", severity: "ALTO", status: "BLOQUEADO", signature: "Stack Expuesto: nginx/1.24.0 (PTR: hkhdc.laws.ms) // CVE-2023-44487" },
+      { id: 20, ip: "43.153.176.22", mask: "/32", nodes: 1, country: "JP", countryName: "Japón", region: "APAC", provider: "Tencent Cloud (Tokyo)", policy: "BLOQUEO /32", severity: "ALTO", status: "BLOQUEADO", signature: "Stack Expuesto: nginx/1.24.0 (Ubuntu) // CVE-2023-44487, CVE-2025-23419" },
+      { id: 21, ip: "36.138.27.95", mask: "/32", nodes: 1, country: "CN", countryName: "China", region: "CN", provider: "China Mobile (AS9808)", policy: "BLOQUEO /32", severity: "CRITICO", status: "BLOQUEADO", signature: "Solapamiento total + AbuseIPDB // Puertos 8787, 4096, 9000 (LLM Relay)" },
+      { id: 22, ip: "47.254.125.123", mask: "/32", nodes: 1, country: "US", countryName: "Estados Unidos", region: "US", provider: "Alibaba Cloud US (AS45102)", policy: "BLOQUEO /32", severity: "CRITICO", status: "BLOQUEADO", signature: "C2 Feed Confirmado // Dominio asociado: card.hebaodan.me:8787" },
+      { id: 23, ip: "45.77.24.71", mask: "/32", nodes: 1, country: "US", countryName: "Estados Unidos", region: "US", provider: "Vultr / Choopa (AS20473)", policy: "BLOQUEO /32", severity: "CRITICO", status: "BLOQUEADO", signature: "C2 Feed Confirmado // Campañas ofensivas IA ARTEX :8787" },
+      { id: 24, ip: "34.87.137.119", mask: "/32", nodes: 1, country: "SG", countryName: "Singapur", region: "APAC", provider: "Google Cloud (AS396982)", policy: "BLOQUEO /32", severity: "CRITICO", status: "BLOQUEADO", signature: "Solapamiento doble filtro // Instancia GCP Next.js ARTEX :8787" },
+      { id: 25, ip: "38.9.97.102", mask: "/32", nodes: 1, country: "US", countryName: "Estados Unidos", region: "US", provider: "Cogent Comm. (AS174)", policy: "BLOQUEO /32", severity: "CRITICO", status: "BLOQUEADO", signature: "Solapamiento doble filtro // Multi-servicio + Panel ARTEX :8787" },
+      { id: 26, ip: "38.55.145.112", mask: "/32", nodes: 1, country: "US", countryName: "Estados Unidos", region: "US", provider: "US VPS Hosting", policy: "BLOQUEO /32", severity: "CRITICO", status: "BLOQUEADO", signature: "Nodo multi-puerto (3 servicios) // Infraestructura ARTEX" },
+      { id: 27, ip: "45.156.87.185", mask: "/32", nodes: 1, country: "US", countryName: "Estados Unidos", region: "US", provider: "US VPS Hosting", policy: "BLOQUEO /32", severity: "CRITICO", status: "BLOQUEADO", signature: "Nodo multi-puerto (3 servicios) // Infraestructura ARTEX" },
+      { id: 28, ip: "91.124.130.10", mask: "/32", nodes: 1, country: "UA", countryName: "Ucrania / EU", region: "EU", provider: "EU Hosting / VPS", policy: "BLOQUEO /32", severity: "CRITICO", status: "BLOQUEADO", signature: "Nodo multi-puerto (3 servicios) // Infraestructura ARTEX" },
+      { id: 29, ip: "27.50.63.50", mask: "/32", nodes: 1, country: "AU", countryName: "Australia", region: "APAC", provider: "AU VPS Hosting", policy: "BLOQUEO /32", severity: "ALTO", status: "BLOQUEADO", signature: "Subred activa (.50, .70, .82) // Next.js ARTEX :8787" },
+      { id: 30, ip: "31.57.26.245", mask: "/32", nodes: 1, country: "NL", countryName: "Países Bajos", region: "EU", provider: "NL VPS Hosting", policy: "BLOQUEO /32", severity: "ALTO", status: "BLOQUEADO", signature: "Rango 31.57.x activo (3 nodos) // Next.js ARTEX :8787" },
+      { id: 31, ip: "37.72.140.217", mask: "/32", nodes: 1, country: "NL", countryName: "Países Bajos", region: "EU", provider: "NL VPS Hosting", policy: "BLOQUEO /32", severity: "ALTO", status: "BLOQUEADO", signature: "Consola Next.js ARTEX expuesta // Puerto 8787" },
+      { id: 32, ip: "15.204.56.97", mask: "/32", nodes: 1, country: "US", countryName: "Estados Unidos", region: "US", provider: "OVH US (AS16276)", policy: "BLOQUEO /32", severity: "ALTO", status: "BLOQUEADO", signature: "Consola Next.js ARTEX expuesta // Puerto 8787" },
+      { id: 33, ip: "1.13.183.49", mask: "/32", nodes: 1, country: "CN", countryName: "China", region: "CN", provider: "Tencent Cloud (AS45090)", policy: "MONITOREO /32", severity: "MEDIO", status: "MONITOREADO", signature: "Next.js ARTEX (_next/static) // Puerto 8787" },
+      { id: 34, ip: "1.14.47.124", mask: "/32", nodes: 1, country: "CN", countryName: "China", region: "CN", provider: "Tencent Cloud (AS45090)", policy: "MONITOREO /32", severity: "MEDIO", status: "MONITOREADO", signature: "Next.js ARTEX (_next/static) // Puerto 8787" },
+      { id: 35, ip: "1.94.67.163", mask: "/32", nodes: 1, country: "CN", countryName: "China", region: "CN", provider: "Tencent Cloud (AS45090)", policy: "MONITOREO /32", severity: "MEDIO", status: "MONITOREADO", signature: "Next.js ARTEX (_next/static) // Puerto 8787" },
+      { id: 36, ip: "8.138.166.206", mask: "/32", nodes: 1, country: "CN", countryName: "China", region: "CN", provider: "Alibaba Cloud (AS37963)", policy: "MONITOREO /32", severity: "MEDIO", status: "MONITOREADO", signature: "Next.js ARTEX (_next/static) // Puerto 8787" },
+      { id: 37, ip: "8.208.127.129", mask: "/32", nodes: 1, country: "GB", countryName: "Reino Unido", region: "EU", provider: "Alibaba Cloud UK (AS45102)", policy: "MONITOREO /32", severity: "MEDIO", status: "MONITOREADO", signature: "Next.js ARTEX (_next/static) // Puerto 8787" },
+      { id: 38, ip: "8.216.100.107", mask: "/32", nodes: 1, country: "JP", countryName: "Japón", region: "APAC", provider: "Alibaba Cloud JP (AS45102)", policy: "MONITOREO /32", severity: "MEDIO", status: "MONITOREADO", signature: "Next.js ARTEX (_next/static) // Puerto 8787" },
+      { id: 39, ip: "13.54.94.217", mask: "/32", nodes: 1, country: "AU", countryName: "Australia", region: "APAC", provider: "Amazon AWS (AS16509)", policy: "MONITOREO /32", severity: "MEDIO", status: "MONITOREADO", signature: "Instancia EC2 efímera // Next.js ARTEX :8787" },
+      { id: 40, ip: "20.65.146.38", mask: "/32", nodes: 1, country: "US", countryName: "Estados Unidos", region: "US", provider: "Microsoft Azure (AS8075)", policy: "MONITOREO /32", severity: "MEDIO", status: "MONITOREADO", signature: "Instancia Azure VM // Next.js ARTEX :8787" },
+      { id: 41, ip: "35.76.125.39", mask: "/32", nodes: 1, country: "JP", countryName: "Japón", region: "APAC", provider: "Amazon AWS (AS16509)", policy: "MONITOREO /32", severity: "MEDIO", status: "MONITOREADO", signature: "Instancia EC2 Tokio // Next.js ARTEX :8787" },
+      { id: 42, ip: "35.240.246.145", mask: "/32", nodes: 1, country: "SG", countryName: "Singapur", region: "APAC", provider: "Google Cloud (AS396982)", policy: "MONITOREO /32", severity: "MEDIO", status: "MONITOREADO", signature: "Instancia GCP Asia-Southeast1 // Next.js ARTEX :8787" },
+      { id: 43, ip: "5.196.83.116", mask: "/32", nodes: 1, country: "ES", countryName: "España", region: "EU", provider: "OVH / EU Cloud Infrastructure", policy: "MONITOREO /32", severity: "MEDIO", status: "MONITOREADO", signature: "Muestra EU (294 nodos ES) // DOM Hash -2025233738 :8787" },
+      { id: 44, ip: "5.180.98.79", mask: "/32", nodes: 1, country: "DE", countryName: "Alemania", region: "EU", provider: "DE VPS / Cloud Hosting", policy: "MONITOREO /32", severity: "MEDIO", status: "MONITOREADO", signature: "Muestra EU (65 nodos DE) // Favicon -1898746557 :8787" }
+    ];
+
+    // 3. Desglose completo de los 32 CVEs detectados en Shodan
+    const cveDataset = [
+      { cve: "CVE-2023-44487", hosts: 22, cvss: "7.5 ALTA", cat: "NGINX", comp: "Nginx / HTTP/2", desc: "HTTP/2 Rapid Reset: permite ataques DDoS mediante apertura y cancelación inmediata (RST_STREAM) de flujos HTTP/2." },
+      { cve: "CVE-2025-23419", hosts: 22, cvss: "4.3 MEDIA", cat: "NGINX", comp: "Nginx + OpenSSL", desc: "Omisión de autenticación mTLS mediante reutilización de tickets de sesión TLS 1.3 entre virtual hosts compartidos." },
+      { cve: "CVE-2021-23017", hosts: 4, cvss: "7.7 ALTA", cat: "NGINX", comp: "Nginx ngx_resolver", desc: "Desbordamiento off-by-one de 1 byte en memoria al procesar respuestas DNS maliciosas (DoS o RCE)." },
+      { cve: "CVE-2021-3618", hosts: 4, cvss: "7.4 ALTA", cat: "NGINX", comp: "TLS / Nginx (ALPACA)", desc: "Confusión de protocolos de aplicación entre servicios TLS que comparten certificado (HTTPS, SMTP, IMAP)." },
+      { cve: "CVE-2020-29396", hosts: 3, cvss: "9.9 CRÍTICA", cat: "RCE", comp: "Odoo / Python 3.6+", desc: "Escape de Sandbox que permite ejecutar código Python arbitrario en el servidor y escalar privilegios." },
+      { cve: "CVE-2026-6100", hosts: 2, cvss: "9.1 CRÍTICA", cat: "RCE", comp: "Python (lzma/bz2/gzip)", desc: "Use-After-Free (UAF) al reutilizar objetos descompresores tras un fallo MemoryError; lectura/escritura fuera de límites o RCE." },
+      { cve: "CVE-2007-4559", hosts: 1, cvss: "9.8 CRÍTICA", cat: "RCE", comp: "Python (tarfile)", desc: "Path Traversal clásico en extract()/extractall() al no sanitizar secuencias ../ en archivos TAR." },
+      { cve: "CVE-2026-4519", hosts: 3, cvss: "7.0 ALTA", cat: "RCE", comp: "Python (webbrowser)", desc: "Inyección de argumentos CLI en webbrowser.open() cuando la URL comienza con guion (-)." },
+      { cve: "CVE-2026-4786", hosts: 2, cvss: "7.0 ALTA", cat: "RCE", comp: "Python (webbrowser)", desc: "Bypass de CVE-2026-4519 mediante uso de %action en la URL para inyectar comandos en shell." },
+      { cve: "CVE-2026-3087", hosts: 3, cvss: "6.0 MEDIA", cat: "RCE", comp: "Python (shutil)", desc: "Path Traversal en Windows dentro de shutil.unpack_archive() mediante rutas absolutas con unidad (C:\\...)." },
+      { cve: "CVE-2026-2297", hosts: 1, cvss: "5.7 MEDIA", cat: "RCE", comp: "Python (importlib)", desc: "Omisión de ganchos de auditoría (sys.audit) en SourcelessFileLoader al cargar archivos .pyc." },
+      { cve: "CVE-2026-15308", hosts: 2, cvss: "8.7 ALTA", cat: "DOS", comp: "Python (html.parser)", desc: "Complejidad cuadrática (CPU DoS) provocada por declaraciones HTML sin cerrar al parsear HTML no confiable." },
+      { cve: "CVE-2025-13836", hosts: 3, cvss: "7.5 ALTA", cat: "DOS", comp: "Python (http.client)", desc: "Agotamiento de memoria (OOM) al confiar sin límite en el encabezado Content-Length de respuestas HTTP." },
+      { cve: "CVE-2026-7210", hosts: 3, cvss: "6.3 MEDIA", cat: "DOS", comp: "Python (pyexpat)", desc: "Hash-Flooding DoS por entropía insuficiente en tablas hash de Expat frente a documentos XML diseñados." },
+      { cve: "CVE-2025-12084", hosts: 3, cvss: "5.3 MEDIA", cat: "DOS", comp: "Python (xml.dom.minidom)", desc: "Complejidad cuadrática en DOM al construir elementos XML profundamente anidados con appendChild()." },
+      { cve: "CVE-2025-13837", hosts: 3, cvss: "2.1 BAJA", cat: "DOS", comp: "Python (plistlib)", desc: "Agotamiento de memoria (OOM) al asignar bloques según el tamaño declarado dentro de archivos .plist." },
+      { cve: "CVE-2024-6232", hosts: 2, cvss: "5.3 MEDIA", cat: "DOS", comp: "Python (tarfile)", desc: "ReDoS por backtracking excesivo en expresiones regulares al analizar cabeceras TAR maliciosas." },
+      { cve: "CVE-2024-7592", hosts: 2, cvss: "5.3 MEDIA", cat: "DOS", comp: "Python (http.cookies)", desc: "Complejidad cuadrática de CPU en el parseo de cookies con barras invertidas (\\) en valores entrecomillados." },
+      { cve: "CVE-2023-36632", hosts: 1, cvss: "7.5 ALTA", cat: "DOS", comp: "Python (email.utils)", desc: "RecursionError DoS en parseaddr() al procesar direcciones de correo profundamente anidadas." },
+      { cve: "CVE-2009-3720", hosts: 3, cvss: "5.0 MEDIA", cat: "DOS", comp: "Expat / Python XML", desc: "Lectura fuera de límites en updatePosition ante tokens UTF-8 malformados en XML." },
+      { cve: "CVE-2009-2940", hosts: 3, cvss: "7.5 ALTA", cat: "INJ", comp: "PyGreSQL (PostgreSQL)", desc: "Inyección SQL por manejo defectuoso de codificaciones multibyte en PQescapeStringConn." },
+      { cve: "CVE-2021-32052", hosts: 3, cvss: "6.1 MEDIA", cat: "INJ", comp: "Django (URLValidator)", desc: "Inyección de saltos de línea (CRLF) al permitir caracteres de nueva línea en URLs validadas." },
+      { cve: "CVE-2025-12781", hosts: 3, cvss: "5.3 MEDIA", cat: "INJ", comp: "Python (base64)", desc: "Discrepancia en b64decode ante caracteres no válidos que permite evadir filtros de inspección." },
+      { cve: "CVE-2025-13462", hosts: 3, cvss: "5.3 MEDIA", cat: "INJ", comp: "Python (tarfile)", desc: "Normalización ambigua de bloques AREGTYPE a DIRTYPE en nombres largos GNUTYPE_LONGNAME." },
+      { cve: "CVE-2026-3644", hosts: 2, cvss: "6.0 MEDIA", cat: "INJ", comp: "Python (http.cookies)", desc: "Bypass en Morsel.update() y deserialización pickle que permite inyectar caracteres de control en cookies." },
+      { cve: "CVE-2026-0864", hosts: 2, cvss: "4.1 MEDIA", cat: "INJ", comp: "Python (configparser)", desc: "Inyección de claves INI arbitrarias mediante valores multilínea con retornos de carro (\\r)." },
+      { cve: "CVE-2026-6019", hosts: 2, cvss: "2.1 BAJA", cat: "INJ", comp: "Python (http.cookies)", desc: "XSS en Morsel.js_output() por escapado incompleto dentro de bloques <script>." },
+      { cve: "CVE-2024-9287", hosts: 2, cvss: "7.8 ALTA", cat: "INJ", comp: "Python (venv)", desc: "Inyección de comandos locales mediante rutas mal entrecomilladas en scripts de activación de venv." },
+      { cve: "CVE-2023-27043", hosts: 2, cvss: "5.3 MEDIA", cat: "INJ", comp: "Python (email)", desc: "Suplantación de remitente (addr-spec) en cabeceras RFC2822 para evadir controles por dominio." },
+      { cve: "CVE-2023-24329", hosts: 1, cvss: "7.5 ALTA", cat: "INJ", comp: "Python (urllib.parse)", desc: "Bypass de listas negras (SSRF) añadiendo espacios en blanco al inicio de una URL (' http://...')." },
+      { cve: "CVE-2023-40217", hosts: 1, cvss: "5.3 MEDIA", cat: "INJ", comp: "Python (ssl)", desc: "Bypass de autenticación TLS al procesar datos en buffer antes de completar el handshake de cliente." },
+      { cve: "CVE-2023-41105", hosts: 1, cvss: "7.5 ALTA", cat: "INJ", comp: "Python (os.path.normpath)", desc: "Truncamiento por byte nulo (\\0) en Python 3.11 que permite evadir validaciones de ruta o extensión." }
+    ];
+
+    let currentRegion = 'ALL';
+    let currentLevel = 'ALL';
+    let searchQuery = '';
+    let activeModalTab = 'wazuh';
+    let currentCveCat = 'ALL';
+
+    function updateUTCClock() {
+      const now = new Date();
+      const str = now.toISOString().replace('T', ' ').substring(0, 19) + ' UTC';
+      document.getElementById('utcClock').textContent = str;
+    }
+    setInterval(updateUTCClock, 1000);
+    updateUTCClock();
+
+    function switchMainView(view) {
+      document.querySelectorAll('.main-nav-btn').forEach(btn => {
+        btn.className = 'main-nav-btn chamfer-btn bg-obsidian border border-gridLine text-slate-300 hover:border-amberHud px-3.5 py-2 uppercase tracking-wider cursor-pointer';
+      });
+      document.getElementById(`nav-${view}`).className = 'main-nav-btn chamfer-btn bg-amberHud text-obsidian font-bold px-3.5 py-2 uppercase tracking-wider cursor-pointer';
+
+      const rep = document.getElementById('section-report');
+      const mat = document.getElementById('section-matrix');
+      const cve = document.getElementById('section-cves');
+
+      if (view === 'all') {
+        rep.classList.remove('hidden');
+        mat.classList.remove('hidden');
+        cve.classList.remove('hidden');
+      } else if (view === 'report') {
+        rep.classList.remove('hidden');
+        mat.classList.add('hidden');
+        cve.classList.add('hidden');
+      } else if (view === 'matrix') {
+        rep.classList.add('hidden');
+        mat.classList.remove('hidden');
+        cve.classList.add('hidden');
+      } else if (view === 'cves') {
+        rep.classList.add('hidden');
+        mat.classList.add('hidden');
+        cve.classList.remove('hidden');
+      }
+    }
+
+    function renderCountryTelemetry() {
+      const grid = document.getElementById('countryTelemetryGrid');
+      grid.innerHTML = globalShodanCountries.map(c => `
+        <button onclick="filterByCountryCode('${c.code}')" class="bg-obsidian hover:bg-panelHover border ${c.highlight ? 'border-crimsonHud/70' : 'border-gridLine'} hover:border-amberHud p-2 text-left transition cursor-pointer">
+          <div class="flex items-center justify-between">
+            <span class="font-bold ${c.highlight ? 'text-crimsonHud' : 'text-white'}">${c.code}</span>
+            <span class="text-amberHud font-bold tabular-nums">${c.count}</span>
+          </div>
+          <div class="text-[10px] text-mutedText truncate mt-0.5">${c.name}</div>
+        </button>
+      `).join('');
+    }
+
+    function filterByCountryCode(code) {
+      document.getElementById('searchInput').value = code;
+      searchQuery = code.toLowerCase();
+      document.getElementById('clearSearchBtn').classList.remove('hidden');
+      renderTable();
+      document.getElementById('section-matrix').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Filtrando IOCs por código de país: ${code}`);
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('iocTableBody');
+      const emptyState = document.getElementById('emptyState');
+
+      const filtered = iocDataset.filter(item => {
+        if (currentRegion !== 'ALL' && item.region !== currentRegion) return false;
+        if (currentLevel !== 'ALL') {
+          if (currentLevel === 'CRITICO' && item.severity !== 'CRITICO') return false;
+          if (currentLevel !== 'CRITICO' && item.policy !== currentLevel) return false;
+        }
+        if (searchQuery) {
+          const haystack = `${item.ip} ${item.country} ${item.countryName} ${item.provider} ${item.policy} ${item.signature} ${item.status}`.toLowerCase();
+          if (!haystack.includes(searchQuery)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('visibleCount').textContent = filtered.length;
+      document.getElementById('totalCount').textContent = iocDataset.length;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      tbody.innerHTML = filtered.map(item => {
+        const statusBadge = item.status === 'BLOQUEADO'
+          ? `<span class="inline-flex items-center gap-1.5 bg-crimsonHud/15 border border-crimsonHud text-crimsonHud px-2 py-0.5 text-[10px] font-bold uppercase"><span class="w-1.5 h-1.5 bg-crimsonHud"></span>BLOQUEADO</span>`
+          : `<span class="inline-flex items-center gap-1.5 bg-amberHud/15 border border-amberHud text-amberHud px-2 py-0.5 text-[10px] font-bold uppercase"><span class="w-1.5 h-1.5 bg-amberHud"></span>MONITOREADO</span>`;
+
+        const policyColor = item.policy === 'BLOQUEO CIDR'
+          ? 'text-crimsonHud font-bold'
+          : item.policy === 'BLOQUEO /32'
+          ? 'text-amberHud font-semibold'
+          : 'text-cyanHud';
+
+        return `
+          <tr class="hover:bg-panelHover transition-colors group">
+            <td class="py-3 px-4 whitespace-nowrap">
+              ${statusBadge}
+              <div class="text-[10px] ${policyColor} mt-1 uppercase">${item.policy}</div>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <div class="font-bold text-white text-xs sm:text-sm tabular-nums tracking-tight group-hover:text-amberHud transition-colors">
+                ${item.ip}
+              </div>
+              <div class="text-[10px] text-mutedText uppercase">SEVERIDAD: <span class="${item.severity === 'CRITICO' ? 'text-crimsonHud font-bold' : 'text-slate-300'}">${item.severity}</span></div>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap tabular-nums">
+              <span class="bg-obsidian border border-gridLine px-2 py-0.5 text-slate-200 font-semibold">${item.mask}</span>
+              <span class="text-mutedText text-[11px] ml-1.5">${item.nodes} ${item.nodes === 1 ? 'host' : 'nodos'}</span>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <div class="flex items-center gap-2">
+                <span class="bg-obsidian border border-gridLine px-1.5 py-0.5 font-bold text-amberHud text-[11px]">${item.country}</span>
+                <span class="text-slate-300">${item.countryName}</span>
+              </div>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap text-slate-300">
+              ${item.provider}
+            </td>
+            <td class="py-3 px-4 text-slate-400 max-w-md">
+              ${item.signature}
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap text-right">
+              <div class="inline-flex items-center gap-1.5">
+                <button onclick="copySingleIOC('${item.ip}')" title="Copiar IP o CIDR" class="chamfer-btn bg-obsidian hover:bg-amberHud text-slate-300 hover:text-obsidian border border-gridLine hover:border-amberHud px-2.5 py-1 text-[10px] font-bold uppercase transition cursor-pointer">
+                  COPIAR
+                </button>
+                <button onclick="toggleStatus(${item.id})" title="Alternar estado de cumplimiento" class="chamfer-btn bg-obsidian hover:bg-slate-800 text-slate-300 border border-gridLine px-2.5 py-1 text-[10px] font-bold uppercase transition cursor-pointer">
+                  CONMUTAR
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderCVETable() {
+      const tbody = document.getElementById('cveTableBody');
+      const filtered = cveDataset.filter(c => currentCveCat === 'ALL' || c.cat === currentCveCat);
+
+      tbody.innerHTML = filtered.map(c => {
+        const sevClass = c.cvss.includes('CRÍTICA')
+          ? 'bg-crimsonHud/15 border-crimsonHud text-crimsonHud'
+          : c.cvss.includes('ALTA')
+          ? 'bg-amberHud/15 border-amberHud text-amberHud'
+          : 'bg-cyanHud/15 border-cyanHud text-cyanHud';
+
+        return `
+          <tr class="hover:bg-panelHover transition-colors">
+            <td class="py-2.5 px-4 whitespace-nowrap font-bold text-white">${c.cve}</td>
+            <td class="py-2.5 px-4 whitespace-nowrap text-center font-bold text-amberHud tabular-nums">${c.hosts}</td>
+            <td class="py-2.5 px-4 whitespace-nowrap">
+              <span class="border px-2 py-0.5 text-[10px] font-bold uppercase ${sevClass}">${c.cvss}</span>
+            </td>
+            <td class="py-2.5 px-4 whitespace-nowrap text-slate-300 font-semibold">${c.comp}</td>
+            <td class="py-2.5 px-4 text-slate-400">${c.desc}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    document.querySelectorAll('.cve-cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cve-cat-btn').forEach(b => {
+          b.className = 'cve-cat-btn chamfer-btn bg-obsidian border border-gridLine text-slate-300 hover:border-cyanHud px-2.5 py-1 uppercase cursor-pointer';
+        });
+        btn.className = 'cve-cat-btn chamfer-btn bg-cyanHud text-obsidian font-bold px-2.5 py-1 uppercase cursor-pointer';
+        currentCveCat = btn.dataset.cveCat;
+        renderCVETable();
+      });
+    });
+
+    function toggleStatus(id) {
+      const target = iocDataset.find(i => i.id === id);
+      if (!target) return;
+      target.status = target.status === 'BLOQUEADO' ? 'MONITOREADO' : 'BLOQUEADO';
+      renderTable();
+      showToast(`${target.ip} actualizado a estado: ${target.status}`);
+    }
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', searchQuery === '');
+      renderTable();
+    });
+
+    document.querySelectorAll('.filter-region-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-region-btn').forEach(b => {
+          b.className = 'filter-region-btn chamfer-btn bg-obsidian border border-gridLine text-slate-300 hover:border-amberHud px-2.5 py-1 uppercase cursor-pointer';
+        });
+        btn.className = 'filter-region-btn chamfer-btn bg-slate-200 text-obsidian font-bold px-2.5 py-1 uppercase cursor-pointer';
+        currentRegion = btn.dataset.region;
+        renderTable();
+      });
+    });
+
+    document.querySelectorAll('.filter-level-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-level-btn').forEach(b => {
+          b.className = 'filter-level-btn chamfer-btn bg-obsidian border border-gridLine text-slate-300 hover:border-amberHud px-3 py-1.5 uppercase cursor-pointer';
+        });
+        btn.className = 'filter-level-btn chamfer-btn bg-amberHud text-obsidian font-bold px-3 py-1.5 uppercase cursor-pointer';
+        currentLevel = btn.dataset.level;
+        renderTable();
+      });
+    });
+
+    function resetFilters() {
+      currentRegion = 'ALL';
+      currentLevel = 'ALL';
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+
+      document.querySelectorAll('.filter-region-btn').forEach((b, idx) => {
+        b.className = idx === 0
+          ? 'filter-region-btn chamfer-btn bg-slate-200 text-obsidian font-bold px-2.5 py-1 uppercase cursor-pointer'
+          : 'filter-region-btn chamfer-btn bg-obsidian border border-gridLine text-slate-300 hover:border-amberHud px-2.5 py-1 uppercase cursor-pointer';
+      });
+      document.querySelectorAll('.filter-level-btn').forEach((b, idx) => {
+        b.className = idx === 0
+          ? 'filter-level-btn chamfer-btn bg-amberHud text-obsidian font-bold px-3 py-1.5 uppercase cursor-pointer'
+          : 'filter-level-btn chamfer-btn bg-obsidian border border-gridLine text-slate-300 hover:border-amberHud px-3 py-1.5 uppercase cursor-pointer';
+      });
+
+      renderTable();
+    }
+
+    function copyToClipboardSafe(text) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+    }
+
+    function copySingleIOC(ip) {
+      copyToClipboardSafe(ip);
+      showToast(`Indicador copiado: ${ip}`);
+    }
+
+    function copyTextBlock(elementId) {
+      const text = document.getElementById(elementId).innerText;
+      copyToClipboardSafe(text);
+      showToast('Reglas Suricata copiadas al portapapeles');
+    }
+
+    function openExportModal(tab) {
+      document.getElementById('exportModal').classList.remove('hidden');
+      switchModalTab(tab);
+    }
+
+    function closeExportModal() {
+      document.getElementById('exportModal').classList.add('hidden');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeExportModal();
+    });
+
+    function switchModalTab(tab) {
+      activeModalTab = tab;
+      ['tabWazuh', 'tabFirewall', 'tabSuricata'].forEach(id => {
+        document.getElementById(id).className = 'chamfer-btn bg-obsidian border border-gridLine text-slate-300 px-3 py-1.5 uppercase cursor-pointer';
+      });
+
+      const titleEl = document.getElementById('modalTitle');
+      const descEl = document.getElementById('modalDesc');
+      const textarea = document.getElementById('exportTextarea');
+
+      if (tab === 'wazuh') {
+        document.getElementById('tabWazuh').className = 'chamfer-btn bg-amberHud text-obsidian font-bold px-3 py-1.5 uppercase cursor-pointer';
+        titleEl.textContent = 'WAZUH CDB LIST // ARTEX-IOCS';
+        descEl.innerHTML = `Formato clave:valor listo para <code class="text-slate-200">/var/ossec/etc/lists/artex-iocs</code> (${iocDataset.length} reglas validadas).`;
+        textarea.value = iocDataset.map(i => `${i.ip}:artex_c2_${i.country.toLowerCase()}_${i.status.toLowerCase()}`).join('\n');
+      } else if (tab === 'firewall') {
+        document.getElementById('tabFirewall').className = 'chamfer-btn bg-amberHud text-obsidian font-bold px-3 py-1.5 uppercase cursor-pointer';
+        titleEl.textContent = 'FIREWALL / PFSENSE / MIKROTIK ADDRESS-LIST';
+        descEl.innerHTML = 'Lista limpia de rangos CIDR y direcciones /32 activas para ingesta automática (External Dynamic List / Threat Feed).';
+        textarea.value = iocDataset.map(i => `${i.ip} # [${i.country}] ${i.policy} - ${i.provider}`).join('\n');
+      } else if (tab === 'suricata') {
+        document.getElementById('tabSuricata').className = 'chamfer-btn bg-amberHud text-obsidian font-bold px-3 py-1.5 uppercase cursor-pointer';
+        titleEl.textContent = 'SURICATA IP REPUTATION DATASET';
+        descEl.innerHTML = 'Archivo <code class="text-slate-200">artex.list</code> en formato IP Reputation de Suricata (IP, categoría, puntuación 1-127).';
+        textarea.value = iocDataset.map(i => `${i.ip},41,${i.severity === 'CRITICO' ? '120' : '85'}`).join('\n');
+      }
+    }
+
+    function copyExportTextarea() {
+      const text = document.getElementById('exportTextarea').value;
+      copyToClipboardSafe(text);
+      showToast(`Exportación (${activeModalTab.toUpperCase()}) copiada al portapapeles`);
+    }
+
+    function downloadCSV() {
+      const headers = ['IP_CIDR', 'MASCARA', 'NODOS', 'PAIS', 'PROVEEDOR', 'POLITICA', 'SEVERIDAD', 'ESTADO', 'FIRMA_TELEMETRIA'];
+      const rows = iocDataset.map(i => [
+        i.ip,
+        i.mask,
+        i.nodes,
+        i.country,
+        `"${i.provider}"`,
+        i.policy,
+        i.severity,
+        i.status,
+        `"${i.signature}"`
+      ].join(','));
+
+      const csvContent = "data:text/csv;charset=utf-8," + [headers.join(','), ...rows].join('\n');
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", "ARTEX_CTI_PUBLICATION_MATRIX_2026.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('Archivo CSV generado y descargado');
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    renderCountryTelemetry();
+    renderTable();
+    renderCVETable();
+  </script>
+  <!-- EOF // YADV -->
+</body>
+</html>
