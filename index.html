@@ -184,7 +184,7 @@
           MAPEO GLOBAL DE INFRAESTRUCTURA <span class="text-amberHud">ARTEX</span> (8787/TCP)
         </h1>
         <p class="text-xs sm:text-sm text-mutedText mt-1.5 max-w-4xl leading-relaxed">
-          Análisis técnico de <span class="text-slate-200 font-semibold">2,114 consolas autónomas de pentesting asistido por IA</span> expuestas en Internet (<span class="text-emeraldHud font-semibold">+47 nodos detectados en las últimas horas</span>), variantes operativas (<span class="text-amberHud">HYDRA, IoT, MailOps</span>), 32 vulnerabilidades pasivas y matriz de bloqueo CIDR /32.
+          Análisis técnico de <span class="text-slate-200 font-semibold">2,114 consolas autónomas de pentesting asistido por IA</span> expuestas en Internet (<span class="text-emeraldHud font-semibold">+47 nodos detectados en las últimas horas</span>), variantes operativas (<span class="text-amberHud">HYDRA, IoT, MailOps, MOD</span>), 32 vulnerabilidades pasivas y matriz de bloqueo CIDR /32.
         </p>
       </div>
 
@@ -383,26 +383,31 @@
           </div>
         </div>
 
-        <!-- RIGHT: VARIANTES Y FORKS DETECTADOS -->
+        <!-- RIGHT: VARIANTES Y FORKS DETECTADOS (ACTUALIZADO CON N=2,114) -->
         <div class="hud-frame">
           <div class="hud-frame-inner p-5 flex flex-col justify-between space-y-4">
-            <div>
-              <span class="text-[10px] text-cyanHud uppercase tracking-widest font-bold block">02 // ECOSISTEMA DE FORKS Y MÓDULOS</span>
-              <h3 class="font-display text-lg font-bold text-white uppercase tracking-wide mt-0.5">
-                VARIANTES ESPECIALIZADAS &amp; DISTRIBUCIÓN LINGÜÍSTICA
-              </h3>
-              <p class="text-xs text-slate-400 mt-1">
-                Idiomas base: Chino Simplificado (<strong class="text-white">1,536</strong>), Coreano (<strong class="text-white">286</strong>) e Inglés (<strong class="text-white">217</strong>). El análisis de títulos reveló bifurcaciones especializadas:
-              </p>
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <span class="text-[10px] text-cyanHud uppercase tracking-widest font-bold block">02 // ECOSISTEMA DE FORKS Y MÓDULOS (N=2,114)</span>
+                <h3 class="font-display text-lg font-bold text-white uppercase tracking-wide mt-0.5">
+                  VARIANTES ESPECIALIZADAS &amp; EXPANSIÓN MULTILINGÜE
+                </h3>
+                <p class="text-xs text-slate-400 mt-1">
+                  Idiomas base: Chino (<strong class="text-white">1,572</strong>), Coreano (<strong class="text-white">286</strong>), Inglés (<strong class="text-white">239</strong>) + localizaciones (<span class="text-cyanHud">PT, ID, RU, JA</span>).
+                </p>
+              </div>
+              <button onclick="toggleAllVariants()" id="toggleVariantsBtn" class="chamfer-btn bg-obsidian hover:bg-panelHover border border-cyanHud/70 text-cyanHud px-2.5 py-1 text-[10px] font-bold uppercase cursor-pointer">
+                VER TODAS LAS VARIANTES (+8)
+              </button>
             </div>
 
-            <div class="border border-gridLine bg-obsidian overflow-x-auto">
+            <div class="border border-gridLine bg-obsidian overflow-x-auto max-h-[340px] overflow-y-auto">
               <table class="w-full text-left border-collapse text-[11px]">
-                <thead>
+                <thead class="sticky top-0 bg-obsidian z-10">
                   <tr class="border-b border-gridLine text-mutedText uppercase">
-                    <th class="py-2 px-3">Variante / Título</th>
+                    <th class="py-2 px-3">Variante / Título Exacto</th>
                     <th class="py-2 px-3 text-center">Nodos</th>
-                    <th class="py-2 px-3">Perfil Operativo Inferido</th>
+                    <th class="py-2 px-3">Perfil Operativo / Localización</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-gridLine">
@@ -412,8 +417,8 @@
                     <td class="py-2 px-3 text-slate-300">Orquestación adaptativa multi-agente</td>
                   </tr>
                   <tr>
-                    <td class="py-2 px-3 text-cyanHud font-semibold">ARTEX-IOT — IoT 固件漏洞挖掘控制台</td>
-                    <td class="py-2 px-3 text-center text-white font-bold">1</td>
+                    <td class="py-2 px-3 text-cyanHud font-semibold">ARTEX-IOT — IoT 固件漏洞挖掘控制台 <span class="text-[9px] text-emeraldHud font-bold">[+1]</span></td>
+                    <td class="py-2 px-3 text-center text-emeraldHud font-bold">2</td>
                     <td class="py-2 px-3 text-slate-300">Extracción y auditoría de firmware IoT</td>
                   </tr>
                   <tr>
@@ -422,7 +427,7 @@
                     <td class="py-2 px-3 text-slate-300">Operaciones de correo / campañas phishing</td>
                   </tr>
                   <tr>
-                    <td class="py-2 px-3 text-emeraldHud font-semibold">GOPHER-ARTEX 1.0</td>
+                    <td class="py-2 px-3 text-emeraldHud font-semibold">GOPHER-ARTEX 1.0 — 自主渗透测试控制台</td>
                     <td class="py-2 px-3 text-center text-white font-bold">1</td>
                     <td class="py-2 px-3 text-slate-300">Implementación o wrapper en Go</td>
                   </tr>
@@ -432,9 +437,55 @@
                     <td class="py-2 px-3 text-slate-300">Compilaciones modificadas privadas</td>
                   </tr>
                   <tr>
+                    <td class="py-2 px-3 text-slate-200 font-semibold">ARTEX MOD / artex-mx / 探索工作台 <span class="text-[9px] text-emeraldHud font-bold">[NEW]</span></td>
+                    <td class="py-2 px-3 text-center text-emeraldHud font-bold">3</td>
+                    <td class="py-2 px-3 text-slate-300">Forks personalizados y workspace de exploración</td>
+                  </tr>
+                  <tr>
                     <td class="py-2 px-3 text-slate-200 font-semibold">ARTEX · 访问验证 / ARTEX Restricted</td>
                     <td class="py-2 px-3 text-center text-white font-bold">3</td>
                     <td class="py-2 px-3 text-slate-300">Instancias con validación previa de acceso</td>
+                  </tr>
+                  <!-- FILAS EXPANDIBLES CON EL RESTO DE VARIANTES EXACTAS -->
+                  <tr class="extra-variant-row hidden">
+                    <td class="py-2 px-3 text-amberHud font-semibold">ARTEX — Artifact Exchange <span class="text-[9px] text-emeraldHud font-bold">[NEW]</span></td>
+                    <td class="py-2 px-3 text-center text-white font-bold">1</td>
+                    <td class="py-2 px-3 text-slate-300">Módulo de intercambio de artefactos/payloads</td>
+                  </tr>
+                  <tr class="extra-variant-row hidden">
+                    <td class="py-2 px-3 text-slate-200 font-semibold">ARTEX — 自主渗透入侵控制台 <span class="text-[9px] text-emeraldHud font-bold">[NEW]</span></td>
+                    <td class="py-2 px-3 text-center text-white font-bold">1</td>
+                    <td class="py-2 px-3 text-slate-300">Variante de intrusión autónoma (CN)</td>
+                  </tr>
+                  <tr class="extra-variant-row hidden">
+                    <td class="py-2 px-3 text-slate-200 font-semibold">ARTEX: Autonomous Security Assessment Console</td>
+                    <td class="py-2 px-3 text-center text-white font-bold">1</td>
+                    <td class="py-2 px-3 text-slate-300">Rebranding orientado a evaluación de seguridad (EN)</td>
+                  </tr>
+                  <tr class="extra-variant-row hidden">
+                    <td class="py-2 px-3 text-cyanHud font-semibold">ARTEX — Console de teste de penetração autônomo</td>
+                    <td class="py-2 px-3 text-center text-white font-bold">1</td>
+                    <td class="py-2 px-3 text-slate-300">Localización Portugués (PT / BR)</td>
+                  </tr>
+                  <tr class="extra-variant-row hidden">
+                    <td class="py-2 px-3 text-cyanHud font-semibold">ARTEX — Konsol Pengujian / Uji Penetrasi Otonom</td>
+                    <td class="py-2 px-3 text-center text-white font-bold">2</td>
+                    <td class="py-2 px-3 text-slate-300">Localización Indonesio (ID — 2 variantes)</td>
+                  </tr>
+                  <tr class="extra-variant-row hidden">
+                    <td class="py-2 px-3 text-cyanHud font-semibold">ARTEX — консоль автономного тестирования на проникновение</td>
+                    <td class="py-2 px-3 text-center text-white font-bold">1</td>
+                    <td class="py-2 px-3 text-slate-300">Localización Ruso (RU)</td>
+                  </tr>
+                  <tr class="extra-variant-row hidden">
+                    <td class="py-2 px-3 text-cyanHud font-semibold">ARTEX — 自律型ペネトレーションテストコンソール</td>
+                    <td class="py-2 px-3 text-center text-white font-bold">1</td>
+                    <td class="py-2 px-3 text-slate-300">Localización Japonés (JA)</td>
+                  </tr>
+                  <tr class="extra-variant-row hidden">
+                    <td class="py-2 px-3 text-slate-400">Estándar (CN: 1,567 · KR: 286 · EN: 235 · Genérico: 4)</td>
+                    <td class="py-2 px-3 text-center text-amberHud font-bold">2,092</td>
+                    <td class="py-2 px-3 text-slate-400">Consolas base ARTEX sin modificación de módulo</td>
                   </tr>
                 </tbody>
               </table>
@@ -1120,6 +1171,17 @@ alert tcp any any -&gt; $HOME_NET any (msg:"ARTEX // Deteccion de Interfaz Web o
       toastTimeout = setTimeout(() => {
         toast.classList.add('hidden');
       }, 2800);
+    }
+
+    let variantsExpanded = false;
+    function toggleAllVariants() {
+      variantsExpanded = !variantsExpanded;
+      document.querySelectorAll('.extra-variant-row').forEach(row => {
+        row.classList.toggle('hidden', !variantsExpanded);
+      });
+      document.getElementById('toggleVariantsBtn').textContent = variantsExpanded
+        ? 'OCULTAR ADICIONALES'
+        : 'VER TODAS LAS VARIANTES (+8)';
     }
 
     renderCountryTelemetry();
