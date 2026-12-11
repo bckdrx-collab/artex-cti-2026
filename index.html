@@ -5,9 +5,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ARTEX (8787/TCP) // INFORME CTI &amp; MATRIZ DE PREVENCIÓN 2026</title>
-  <meta name="description" content="Mapeo global de 2,067 instancias expuestas del framework ARTEX (8787/TCP), variantes operativas, desglose de 32 CVEs y matriz de bloqueo perimetral CIDR /32." />
+  <meta name="description" content="Mapeo global de 2,114 instancias expuestas del framework ARTEX (8787/TCP), variantes operativas, desglose de 32 CVEs y matriz de bloqueo perimetral CIDR /32." />
   <meta property="og:title" content="ARTEX (8787/TCP) // Informe CTI &amp; Matriz de Prevención 2026" />
-  <meta property="og:description" content="Análisis técnico de 2,067 consolas ARTEX expuestas, arquitectura híbrida LLM, 32 CVEs pasivos y reglas listas para Wazuh, Suricata y Firewall." />
+  <meta property="og:description" content="Análisis técnico de 2,114 consolas ARTEX expuestas (+47 nuevos nodos), arquitectura híbrida LLM, 32 CVEs pasivos y reglas listas para Wazuh, Suricata y Firewall." />
   <meta property="og:type" content="article" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -160,7 +160,7 @@
           TLP:CLEAR // CTI RESEARCH PUBLICATION
         </span>
         <span class="hidden md:inline text-gridLine">|</span>
-        <span class="hidden md:inline text-slate-400">CORTE: <strong class="text-white">2026-12-10</strong> · UNIVERSO: <strong class="text-amberHud">2,067 INSTANCIAS (:8787)</strong></span>
+        <span class="hidden md:inline text-slate-400">CORTE: <strong class="text-white">2026-12-11</strong> · UNIVERSO: <strong class="text-amberHud">2,114 INSTANCIAS (:8787)</strong> <span class="text-emeraldHud font-bold">[+47 NUEVOS]</span></span>
       </div>
       <div class="flex items-center gap-3">
         <span class="hidden xl:inline text-cyanHud">DOM: <code class="bg-panel px-1.5 py-0.5 border border-gridLine text-slate-200">-2025233738</code> | FAVICON: <code class="bg-panel px-1.5 py-0.5 border border-gridLine text-slate-200">-1898746557</code></span>
@@ -184,7 +184,7 @@
           MAPEO GLOBAL DE INFRAESTRUCTURA <span class="text-amberHud">ARTEX</span> (8787/TCP)
         </h1>
         <p class="text-xs sm:text-sm text-mutedText mt-1.5 max-w-4xl leading-relaxed">
-          Análisis técnico de <span class="text-slate-200 font-semibold">2,067 consolas autónomas de pentesting asistido por IA</span> expuestas en Internet, variantes operativas (<span class="text-amberHud">HYDRA, IoT, MailOps</span>), 32 vulnerabilidades pasivas en stack expuesto y matriz de bloqueo CIDR /32.
+          Análisis técnico de <span class="text-slate-200 font-semibold">2,114 consolas autónomas de pentesting asistido por IA</span> expuestas en Internet (<span class="text-emeraldHud font-semibold">+47 nodos detectados en las últimas horas</span>), variantes operativas (<span class="text-amberHud">HYDRA, IoT, MailOps</span>), 32 vulnerabilidades pasivas y matriz de bloqueo CIDR /32.
         </p>
       </div>
 
@@ -218,15 +218,15 @@
         <div class="hud-frame-inner p-4 flex flex-col justify-between">
           <div class="flex items-center justify-between text-[11px] uppercase tracking-wider text-mutedText">
             <span>01 // SUPERFICIE GLOBAL ARTEX</span>
-            <span class="text-amberHud font-bold">99.95% SIN AUTH</span>
+            <span class="text-emeraldHud font-bold">+47 NODOS (24H)</span>
           </div>
           <div class="my-3 flex items-baseline gap-3">
-            <span class="text-3xl sm:text-4xl font-bold text-white tabular-nums">2,067</span>
-            <span class="text-xs text-slate-400">nodos activos (<strong class="text-emeraldHud">2,066</strong> HTTP 200)</span>
+            <span class="text-3xl sm:text-4xl font-bold text-white tabular-nums">2,114</span>
+            <span class="text-xs text-slate-400">nodos activos (<strong class="text-emeraldHud">+2.27%</strong> vs corte previo)</span>
           </div>
           <div class="text-[11px] text-mutedText border-t border-gridLine pt-2 flex justify-between">
-            <span>FAVICON: -1898746557 (84.9%)</span>
-            <span class="text-amberHud">44 PAÍSES</span>
+            <span>FAVICON: -1898746557</span>
+            <span class="text-amberHud">99.95% SIN AUTH</span>
           </div>
         </div>
       </div>
@@ -255,12 +255,12 @@
             <span class="text-amberHud font-bold">CIDR + /32</span>
           </div>
           <div class="my-3 flex items-baseline gap-3">
-            <span id="kpiCoveredNodes" class="text-3xl sm:text-4xl font-bold text-white tabular-nums">168</span>
-            <span class="text-xs text-slate-400">nodos en <strong id="kpiTotalRules" class="text-amberHud">44</strong> reglas curadas</span>
+            <span id="kpiCoveredNodes" class="text-3xl sm:text-4xl font-bold text-white tabular-nums">195</span>
+            <span class="text-xs text-slate-400">nodos en <strong id="kpiTotalRules" class="text-amberHud">66</strong> reglas curadas</span>
           </div>
           <div class="text-[11px] text-mutedText border-t border-gridLine pt-2 flex justify-between">
-            <span>7 RANGOS CIDR (/24-/29)</span>
-            <span class="text-amberHud">37 HOSTS /32</span>
+            <span>9 RANGOS CIDR (/24-/29)</span>
+            <span class="text-emeraldHud">+22 REGLAS NUEVAS</span>
           </div>
         </div>
       </div>
@@ -292,7 +292,7 @@
         [01] INFORME &amp; METODOLOGÍA
       </button>
       <button onclick="switchMainView('matrix')" id="nav-matrix" class="main-nav-btn chamfer-btn bg-obsidian border border-gridLine text-slate-300 hover:border-amberHud px-3.5 py-2 uppercase tracking-wider cursor-pointer">
-        [02] MATRIZ DE BLOQUEOS (44 IOCs)
+        [02] MATRIZ DE BLOQUEOS (66 IOCs)
       </button>
       <button onclick="switchMainView('cves')" id="nav-cves" class="main-nav-btn chamfer-btn bg-obsidian border border-gridLine text-slate-300 hover:border-cyanHud px-3.5 py-2 uppercase tracking-wider cursor-pointer">
         [03] ANÁLISIS DE CVEs (32)
@@ -311,7 +311,7 @@
             <div class="flex items-center gap-2">
               <span class="w-2 h-2 bg-amberHud"></span>
               <h2 class="font-display text-sm sm:text-base font-bold uppercase tracking-wider text-white">
-                DISTRIBUCIÓN GEOGRÁFICA GLOBAL (2,060 GEOLOCALIZADOS EN 44 PAÍSES)
+                DISTRIBUCIÓN GEOGRÁFICA GLOBAL (44 PAÍSES · UNIVERSO ACTUALIZADO: 2,114)
               </h2>
             </div>
             <span class="text-[11px] text-mutedText uppercase">Clic en un país para filtrar IOCs en la matriz</span>
@@ -356,7 +356,7 @@
                   <span class="text-[10px] text-mutedText">2–4 vCPU // 8787/TCP</span>
                 </div>
                 <p class="text-slate-400 leading-relaxed">
-                  Contenedores ligeros en VPS elásticos (<span class="text-slate-200">Cogent, Netminders, OVH, Vultr</span>) que alojan el frontend Next.js (<code class="text-cyanHud">_next/static</code>) y ejecutan herramientas ofensivas de red (<code class="text-slate-200">nmap, nuclei, sqlmap</code>) con alta rotación de IP.
+                  Contenedores ligeros en VPS elásticos (<span class="text-slate-200">Cogent, Netminders, OVH, Vultr</span>) que alojan el frontend Next.js (<code class="text-cyanHud">_next/static</code>) y ejecutan herramientas ofensivas de red (<code class="text-slate-200">nmap, nuclei, sqlmap</code>) con alta rotación de IP (<strong class="text-emeraldHud">+47 nodos en &lt;24h</strong>).
                 </p>
               </div>
 
@@ -466,7 +466,7 @@
             <input
               type="text"
               id="searchInput"
-              placeholder="BUSCAR IP, RANGO CIDR, CVE, STACK (NGINX / PYTHON), PROVEEDOR O PAÍS..."
+              placeholder="BUSCAR IP, RANGO CIDR, NUEVO (2026-12-11), CVE, STACK, PROVEEDOR O PAÍS..."
               class="w-full bg-obsidian border border-gridLine focus:border-amberHud text-xs text-white pl-9 pr-8 py-2.5 outline-none placeholder:text-mutedText uppercase"
             />
             <button id="clearSearchBtn" onclick="resetFilters()" class="hidden absolute inset-y-0 right-2.5 flex items-center text-mutedText hover:text-white text-xs cursor-pointer">
@@ -477,6 +477,7 @@
           <div class="flex flex-wrap items-center gap-1.5 text-[11px]" id="levelFilters">
             <span class="text-mutedText uppercase mr-1 font-semibold">POLÍTICA:</span>
             <button data-level="ALL" class="filter-level-btn chamfer-btn bg-amberHud text-obsidian font-bold px-3 py-1.5 uppercase cursor-pointer">TODOS</button>
+            <button data-level="NUEVO" class="filter-level-btn chamfer-btn bg-obsidian border border-emeraldHud/70 text-emeraldHud hover:border-emeraldHud px-3 py-1.5 uppercase cursor-pointer">NUEVOS (+22)</button>
             <button data-level="CRITICO" class="filter-level-btn chamfer-btn bg-obsidian border border-gridLine text-slate-300 hover:border-crimsonHud px-3 py-1.5 uppercase cursor-pointer">NIVEL 1 - CRÍTICO</button>
             <button data-level="BLOQUEO CIDR" class="filter-level-btn chamfer-btn bg-obsidian border border-gridLine text-slate-300 hover:border-amberHud px-3 py-1.5 uppercase cursor-pointer">BLOQUEO CIDR</button>
             <button data-level="BLOQUEO /32" class="filter-level-btn chamfer-btn bg-obsidian border border-gridLine text-slate-300 hover:border-amberHud px-3 py-1.5 uppercase cursor-pointer">BLOQUEO /32</button>
@@ -495,7 +496,7 @@
             <button data-region="APAC" class="filter-region-btn chamfer-btn bg-obsidian border border-gridLine text-slate-300 hover:border-amberHud px-2.5 py-1 uppercase cursor-pointer">APAC // KR · JP · SG · AU</button>
           </div>
           <div class="text-mutedText">
-            MOSTRANDO <span id="visibleCount" class="text-amberHud font-bold tabular-nums">44</span> DE <span id="totalCount" class="text-white tabular-nums">44</span> REGISTROS VALIDADOS
+            MOSTRANDO <span id="visibleCount" class="text-amberHud font-bold tabular-nums">66</span> DE <span id="totalCount" class="text-white tabular-nums">66</span> REGISTROS VALIDADOS
           </div>
         </div>
       </section>
@@ -598,10 +599,10 @@ alert tcp any any -&gt; $HOME_NET any (msg:"ARTEX // Deteccion de Interfaz Web o
   <footer class="border-t border-gridLine bg-obsidian mt-8 py-4 px-4 sm:px-6 text-[11px] text-mutedText relative z-20">
     <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
       <div class="flex items-center gap-3">
-        <span>ARTEX THREAT INTELLIGENCE REPORT &amp; PREVENTION MATRIX // CORTE 2026.12.10</span>
+        <span>ARTEX THREAT INTELLIGENCE REPORT &amp; PREVENTION MATRIX // CORTE 2026.12.11</span>
         <span class="text-slate-700/70 select-none tracking-widest text-[10px]">[SIG_ID: YADV]</span>
       </div>
-      <div class="text-slate-400">USO EXCLUSIVO SOC / BLUE TEAM / CTI RESEARCH (N=2,067)</div>
+      <div class="text-slate-400">USO EXCLUSIVO SOC / BLUE TEAM / CTI RESEARCH (N=2,114)</div>
     </div>
   </footer>
 
@@ -647,7 +648,7 @@ alert tcp any any -&gt; $HOME_NET any (msg:"ARTEX // Deteccion de Interfaz Web o
   </div>
 
   <script>
-    // 1. Facetas globales de Shodan (2,060 geolocalizados)
+    // 1. Facetas globales de Shodan (Universo actualizado: 2,114 instancias)
     const globalShodanCountries = [
       { code: "US", name: "Estados Unidos", count: 785, highlight: true },
       { code: "HK", name: "Hong Kong", count: 355, highlight: false },
@@ -663,7 +664,7 @@ alert tcp any any -&gt; $HOME_NET any (msg:"ARTEX // Deteccion de Interfaz Web o
       { code: "CA", name: "Canadá", count: 15, highlight: false }
     ];
 
-    // 2. Matriz curada de 44 IOCs (7 CIDR VPS = 131 nodos + 37 Hosts /32 = 168 nodos cubiertos)
+    // 2. Matriz curada de 66 IOCs (44 base + 22 nuevos nodos/rangos del corte 2026-12-11 = 195 nodos cubiertos)
     const iocDataset = [
       { id: 1, ip: "38.11.173.0/24", mask: "/24", nodes: 85, country: "US", countryName: "Estados Unidos", region: "US", provider: "Cogent / VPS Hosting", policy: "BLOQUEO CIDR", severity: "CRITICO", status: "BLOQUEADO", signature: "Despliegue masivo en serie (85 nodos) // Puerto 8787 + 1 servicio" },
       { id: 2, ip: "38.11.56.64/27", mask: "/27", nodes: 20, country: "US", countryName: "Estados Unidos", region: "US", provider: "Cogent / VPS Hosting", policy: "BLOQUEO CIDR", severity: "CRITICO", status: "BLOQUEADO", signature: "Bloque contiguo .65–.84 // DOM Hash -2025233738 (_next/static)" },
@@ -708,7 +709,31 @@ alert tcp any any -&gt; $HOME_NET any (msg:"ARTEX // Deteccion de Interfaz Web o
       { id: 41, ip: "35.76.125.39", mask: "/32", nodes: 1, country: "JP", countryName: "Japón", region: "APAC", provider: "Amazon AWS (AS16509)", policy: "MONITOREO /32", severity: "MEDIO", status: "MONITOREADO", signature: "Instancia EC2 Tokio // Next.js ARTEX :8787" },
       { id: 42, ip: "35.240.246.145", mask: "/32", nodes: 1, country: "SG", countryName: "Singapur", region: "APAC", provider: "Google Cloud (AS396982)", policy: "MONITOREO /32", severity: "MEDIO", status: "MONITOREADO", signature: "Instancia GCP Asia-Southeast1 // Next.js ARTEX :8787" },
       { id: 43, ip: "5.196.83.116", mask: "/32", nodes: 1, country: "ES", countryName: "España", region: "EU", provider: "OVH / EU Cloud Infrastructure", policy: "MONITOREO /32", severity: "MEDIO", status: "MONITOREADO", signature: "Muestra EU (294 nodos ES) // DOM Hash -2025233738 :8787" },
-      { id: 44, ip: "5.180.98.79", mask: "/32", nodes: 1, country: "DE", countryName: "Alemania", region: "EU", provider: "DE VPS / Cloud Hosting", policy: "MONITOREO /32", severity: "MEDIO", status: "MONITOREADO", signature: "Muestra EU (65 nodos DE) // Favicon -1898746557 :8787" }
+      { id: 44, ip: "5.180.98.79", mask: "/32", nodes: 1, country: "DE", countryName: "Alemania", region: "EU", provider: "DE VPS / Cloud Hosting", policy: "MONITOREO /32", severity: "MEDIO", status: "MONITOREADO", signature: "Muestra EU (65 nodos DE) // Favicon -1898746557 :8787" },
+
+      // --- NUEVOS NODOS DETECTADOS EN CORTE 2026-12-11 (DELTA +47 INSTANCIAS) ---
+      { id: 45, ip: "5.39.13.16/28", mask: "/28", nodes: 2, country: "FR", countryName: "Francia", region: "EU", provider: "OVH SAS (AS16276)", policy: "BLOQUEO CIDR", severity: "ALTO", status: "BLOQUEADO", isNew: true, signature: "[NUEVO] Subred OVH (.21, .25) // Consola Next.js ARTEX :8787" },
+      { id: 46, ip: "23.252.112.64/29", mask: "/29", nodes: 2, country: "US", countryName: "Estados Unidos", region: "US", provider: "US VPS Hosting Block", policy: "BLOQUEO CIDR", severity: "ALTO", status: "BLOQUEADO", isNew: true, signature: "[NUEVO] Subred contigua (.66, .68) // Consola ARTEX :8787" },
+      { id: 47, ip: "1.14.104.208", mask: "/32", nodes: 1, country: "CN", countryName: "China", region: "CN", provider: "Tencent Cloud (AS45090)", policy: "MONITOREO /32", severity: "MEDIO", status: "MONITOREADO", isNew: true, signature: "[NUEVO] Instancia efímera Tencent Cloud // ARTEX :8787" },
+      { id: 48, ip: "1.14.193.53", mask: "/32", nodes: 1, country: "CN", countryName: "China", region: "CN", provider: "Tencent Cloud (AS45090)", policy: "MONITOREO /32", severity: "MEDIO", status: "MONITOREADO", isNew: true, signature: "[NUEVO] Instancia efímera Tencent Cloud // ARTEX :8787" },
+      { id: 49, ip: "1.15.82.253", mask: "/32", nodes: 1, country: "CN", countryName: "China", region: "CN", provider: "Tencent Cloud (AS45090)", policy: "MONITOREO /32", severity: "MEDIO", status: "MONITOREADO", isNew: true, signature: "[NUEVO] Instancia efímera Tencent Cloud // ARTEX :8787" },
+      { id: 50, ip: "2.27.60.36", mask: "/32", nodes: 1, country: "GB", countryName: "Reino Unido", region: "EU", provider: "EU / UK Hosting Block", policy: "BLOQUEO /32", severity: "ALTO", status: "BLOQUEADO", isNew: true, signature: "[NUEVO] Consola ARTEX expuesta sin autenticación :8787" },
+      { id: 51, ip: "2.29.183.88", mask: "/32", nodes: 1, country: "GB", countryName: "Reino Unido", region: "EU", provider: "EU / UK Hosting Block", policy: "BLOQUEO /32", severity: "ALTO", status: "BLOQUEADO", isNew: true, signature: "[NUEVO] Consola ARTEX expuesta sin autenticación :8787" },
+      { id: 52, ip: "2.29.221.50", mask: "/32", nodes: 1, country: "GB", countryName: "Reino Unido", region: "EU", provider: "EU / UK Hosting Block", policy: "BLOQUEO /32", severity: "ALTO", status: "BLOQUEADO", isNew: true, signature: "[NUEVO] Consola ARTEX expuesta sin autenticación :8787" },
+      { id: 53, ip: "2.31.98.117", mask: "/32", nodes: 1, country: "GB", countryName: "Reino Unido", region: "EU", provider: "EU / UK Hosting Block", policy: "BLOQUEO /32", severity: "ALTO", status: "BLOQUEADO", isNew: true, signature: "[NUEVO] Consola ARTEX expuesta sin autenticación :8787" },
+      { id: 54, ip: "2.31.125.213", mask: "/32", nodes: 1, country: "GB", countryName: "Reino Unido", region: "EU", provider: "EU / UK Hosting Block", policy: "BLOQUEO /32", severity: "ALTO", status: "BLOQUEADO", isNew: true, signature: "[NUEVO] Consola ARTEX expuesta sin autenticación :8787" },
+      { id: 55, ip: "2.56.116.214", mask: "/32", nodes: 1, country: "NL", countryName: "Países Bajos", region: "EU", provider: "EU VPS Hosting", policy: "BLOQUEO /32", severity: "ALTO", status: "BLOQUEADO", isNew: true, signature: "[NUEVO] Nodo VPS europeo recién levantado // ARTEX :8787" },
+      { id: 56, ip: "2.59.163.46", mask: "/32", nodes: 1, country: "NL", countryName: "Países Bajos", region: "EU", provider: "EU VPS Hosting", policy: "BLOQUEO /32", severity: "ALTO", status: "BLOQUEADO", isNew: true, signature: "[NUEVO] Nodo VPS europeo recién levantado // ARTEX :8787" },
+      { id: 57, ip: "8.137.125.119", mask: "/32", nodes: 1, country: "CN", countryName: "China", region: "CN", provider: "Alibaba Cloud (AS37963)", policy: "MONITOREO /32", severity: "MEDIO", status: "MONITOREADO", isNew: true, signature: "[NUEVO] Instancia Alibaba Cloud // Next.js ARTEX :8787" },
+      { id: 58, ip: "13.140.202.4", mask: "/32", nodes: 1, country: "US", countryName: "Estados Unidos", region: "US", provider: "Amazon AWS (AS16509)", policy: "MONITOREO /32", severity: "MEDIO", status: "MONITOREADO", isNew: true, signature: "[NUEVO] Instancia AWS EC2 efímera // ARTEX :8787" },
+      { id: 59, ip: "13.140.253.183", mask: "/32", nodes: 1, country: "US", countryName: "Estados Unidos", region: "US", provider: "Amazon AWS (AS16509)", policy: "MONITOREO /32", severity: "MEDIO", status: "MONITOREADO", isNew: true, signature: "[NUEVO] Instancia AWS EC2 efímera // ARTEX :8787" },
+      { id: 60, ip: "13.141.18.140", mask: "/32", nodes: 1, country: "US", countryName: "Estados Unidos", region: "US", provider: "Amazon AWS (AS16509)", policy: "MONITOREO /32", severity: "MEDIO", status: "MONITOREADO", isNew: true, signature: "[NUEVO] Instancia AWS EC2 efímera // ARTEX :8787" },
+      { id: 61, ip: "23.26.20.29", mask: "/32", nodes: 1, country: "US", countryName: "Estados Unidos", region: "US", provider: "US VPS Hosting", policy: "BLOQUEO /32", severity: "ALTO", status: "BLOQUEADO", isNew: true, signature: "[NUEVO] Subred VPS 23.26.x // Consola ARTEX :8787" },
+      { id: 62, ip: "23.94.104.132", mask: "/32", nodes: 1, country: "US", countryName: "Estados Unidos", region: "US", provider: "RackNerd / ColoCrossing VPS", policy: "BLOQUEO /32", severity: "ALTO", status: "BLOQUEADO", isNew: true, signature: "[NUEVO] Subred VPS 23.94.x (.104, .115, .214) // ARTEX :8787" },
+      { id: 63, ip: "23.95.220.222", mask: "/32", nodes: 1, country: "US", countryName: "Estados Unidos", region: "US", provider: "RackNerd / ColoCrossing VPS", policy: "BLOQUEO /32", severity: "ALTO", status: "BLOQUEADO", isNew: true, signature: "[NUEVO] Subred VPS 23.95.x (.220, .243) // ARTEX :8787" },
+      { id: 64, ip: "34.132.32.99", mask: "/32", nodes: 1, country: "US", countryName: "Estados Unidos", region: "US", provider: "Google Cloud (AS396982)", policy: "MONITOREO /32", severity: "MEDIO", status: "MONITOREADO", isNew: true, signature: "[NUEVO] Instancia GCP us-central1 // ARTEX :8787" },
+      { id: 65, ip: "35.221.147.129", mask: "/32", nodes: 1, country: "US", countryName: "Estados Unidos", region: "US", provider: "Google Cloud (AS396982)", policy: "MONITOREO /32", severity: "MEDIO", status: "MONITOREADO", isNew: true, signature: "[NUEVO] Instancia GCP // Next.js ARTEX :8787" },
+      { id: 66, ip: "36.138.222.88", mask: "/32", nodes: 1, country: "CN", countryName: "China", region: "CN", provider: "China Mobile (AS9808)", policy: "BLOQUEO /32", severity: "ALTO", status: "BLOQUEADO", isNew: true, signature: "[NUEVO] Segundo nodo en ASN China Mobile // ARTEX :8787" }
     ];
 
     // 3. Desglose completo de los 32 CVEs detectados en Shodan
@@ -819,8 +844,9 @@ alert tcp any any -&gt; $HOME_NET any (msg:"ARTEX // Deteccion de Interfaz Web o
       const filtered = iocDataset.filter(item => {
         if (currentRegion !== 'ALL' && item.region !== currentRegion) return false;
         if (currentLevel !== 'ALL') {
+          if (currentLevel === 'NUEVO' && !item.isNew) return false;
           if (currentLevel === 'CRITICO' && item.severity !== 'CRITICO') return false;
-          if (currentLevel !== 'CRITICO' && item.policy !== currentLevel) return false;
+          if (currentLevel !== 'CRITICO' && currentLevel !== 'NUEVO' && item.policy !== currentLevel) return false;
         }
         if (searchQuery) {
           const haystack = `${item.ip} ${item.country} ${item.countryName} ${item.provider} ${item.policy} ${item.signature} ${item.status}`.toLowerCase();
@@ -845,6 +871,10 @@ alert tcp any any -&gt; $HOME_NET any (msg:"ARTEX // Deteccion de Interfaz Web o
           ? `<span class="inline-flex items-center gap-1.5 bg-crimsonHud/15 border border-crimsonHud text-crimsonHud px-2 py-0.5 text-[10px] font-bold uppercase"><span class="w-1.5 h-1.5 bg-crimsonHud"></span>BLOQUEADO</span>`
           : `<span class="inline-flex items-center gap-1.5 bg-amberHud/15 border border-amberHud text-amberHud px-2 py-0.5 text-[10px] font-bold uppercase"><span class="w-1.5 h-1.5 bg-amberHud"></span>MONITOREADO</span>`;
 
+        const newTag = item.isNew
+          ? `<span class="ml-1.5 inline-block bg-emeraldHud/20 border border-emeraldHud text-emeraldHud px-1.5 py-0.2 text-[9px] font-bold uppercase">NEW</span>`
+          : '';
+
         const policyColor = item.policy === 'BLOQUEO CIDR'
           ? 'text-crimsonHud font-bold'
           : item.policy === 'BLOQUEO /32'
@@ -858,8 +888,8 @@ alert tcp any any -&gt; $HOME_NET any (msg:"ARTEX // Deteccion de Interfaz Web o
               <div class="text-[10px] ${policyColor} mt-1 uppercase">${item.policy}</div>
             </td>
             <td class="py-3 px-4 whitespace-nowrap">
-              <div class="font-bold text-white text-xs sm:text-sm tabular-nums tracking-tight group-hover:text-amberHud transition-colors">
-                ${item.ip}
+              <div class="font-bold text-white text-xs sm:text-sm tabular-nums tracking-tight group-hover:text-amberHud transition-colors flex items-center">
+                <span>${item.ip}</span>${newTag}
               </div>
               <div class="text-[10px] text-mutedText uppercase">SEVERIDAD: <span class="${item.severity === 'CRITICO' ? 'text-crimsonHud font-bold' : 'text-slate-300'}">${item.severity}</span></div>
             </td>
@@ -1074,7 +1104,7 @@ alert tcp any any -&gt; $HOME_NET any (msg:"ARTEX // Deteccion de Interfaz Web o
       const encodedUri = encodeURI(csvContent);
       const link = document.createElement("a");
       link.setAttribute("href", encodedUri);
-      link.setAttribute("download", "ARTEX_CTI_PUBLICATION_MATRIX_2026.csv");
+      link.setAttribute("download", "ARTEX_CTI_PUBLICATION_MATRIX_2026_12_11.csv");
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -1097,7 +1127,5 @@ alert tcp any any -&gt; $HOME_NET any (msg:"ARTEX // Deteccion de Interfaz Web o
     renderCVETable();
   </script>
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1f02a404181b49c58a0f1d9dc5328289"}'></script>
-</body>
-</html>
 </body>
 </html>
