@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<!-- [SIG_ID: YADV // ARTEX CTI PUBLICATION & ENFORCEMENT PORTAL - LIGHT EDITION v2.2] -->
+<!-- [SIG_ID: YADV // ARTEX CTI PUBLICATION & ENFORCEMENT PORTAL - LIGHT EDITION v2.4] -->
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ARTEX (8787/TCP &amp; Hidden Clusters) // INFORME CTI &amp; MATRIZ DE PREVENCIÓN 2026</title>
-  <meta name="description" content="Mapeo global de 2,296 instancias en 8787/TCP + 1,366 nodos ocultos en puertos alternativos, forks rebrandeados (ScopeWeaver, Bob Research Labs, Rich pentest), red OOB probe.local y matriz de bloqueo CIDR /32." />
-  <meta property="og:title" content="ARTEX // Informe CTI, Infraestructura Oculta &amp; Matriz de Prevención 2026" />
-  <meta property="og:description" content="Análisis técnico de 2,296 consolas ARTEX (:8787) + 1,366 nodos ocultos en puertos alternativos, clúster Lumanex (118 nodos), red OOB probe.local, 32 CVEs y reglas listas para Wazuh y Suricata." />
+  <title>ARTEX (8787/TCP, Hidden Clusters &amp; PentAGI) // INFORME CTI &amp; MATRIZ DE PREVENCIÓN 2026</title>
+  <meta name="description" content="Mapeo global de 4,091 instancias autónomas: 3,574 en favicon -1898746557, 108 en favicon -576220750 (ScopeWeaver, Bob Research Labs, Algogen) y 409 en el ecosistema paralelo PentAGI (-1596753120), más red OOB probe.local y matriz de bloqueo CIDR /32." />
+  <meta property="og:title" content="ARTEX &amp; PentAGI // Informe CTI, Infraestructura Oculta &amp; Matriz de Prevención 2026" />
+  <meta property="og:description" content="Análisis técnico de 4,091 consolas autónomas (-1898746557, -576220750, -1596753120), clúster Lumanex (118 nodos), red OOB probe.local, 32 CVEs y reglas listas para Wazuh, MikroTik y Suricata." />
   <meta property="og:type" content="article" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -120,16 +120,16 @@
       <div class="flex flex-wrap items-center gap-3">
         <span class="inline-flex items-center gap-2 bg-emeraldSoft text-emeraldAccent border border-emerald-300 px-2.5 py-0.5 rounded font-bold">
           <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse-fast"></span>
-          TLP:CLEAR // CTI RESEARCH PUBLICATION v2.2
+          TLP:CLEAR // CTI RESEARCH PUBLICATION v2.4
         </span>
         <span class="hidden md:inline text-borderLight">|</span>
         <span class="hidden md:inline">
-          CORTE: <strong class="text-inkPrimary">2026-12-12</strong> · PUERTO 8787: <strong class="text-amberAccent">2,296 NODOS</strong> · PUERTOS OCULTOS: <strong class="text-crimsonAccent">+1,366 NODOS</strong>
+          CORTE: <strong class="text-inkPrimary">2026-12-15</strong> · SUPERFICIE GLOBAL: <strong class="text-amberAccent">4,091 NODOS</strong> · PENTAGI PARALELO: <strong class="text-crimsonAccent">+409 NODOS</strong>
         </span>
       </div>
       <div class="flex items-center gap-3">
         <span class="hidden xl:inline text-cyanAccent">
-          FAVICON: <code class="bg-slate-100 px-1.5 py-0.5 border border-slate-300 rounded text-inkPrimary">-1898746557</code> / <code class="bg-slate-100 px-1.5 py-0.5 border border-slate-300 rounded text-inkPrimary">-576220750</code>
+          MMH3: <code class="bg-slate-100 px-1.5 py-0.5 border border-slate-300 rounded text-inkPrimary">-1898746557</code> / <code class="bg-slate-100 px-1.5 py-0.5 border border-slate-300 rounded text-inkPrimary">-576220750</code> / <code class="bg-slate-100 px-1.5 py-0.5 border border-slate-300 rounded text-inkPrimary">-1596753120</code>
         </span>
         <span id="utcClock" class="text-inkPrimary tabular-nums font-bold bg-slate-100 border border-slate-300 px-2 py-0.5 rounded">UTC 00:00:00</span>
       </div>
@@ -145,20 +145,20 @@
         <div class="flex flex-wrap items-center gap-2 text-xs font-mono text-amberAccent tracking-wider uppercase font-bold">
           <span class="bg-amberSoft border border-amber-300 px-2 py-0.5 rounded">INFORME DE INTELIGENCIA DE AMENAZAS &amp; DEFENSA PERIMETRAL</span>
           <span class="text-slate-400">//</span>
-          <span class="text-inkSecondary">YADV RESEARCH</span>
+          <span class="text-inkSecondary">YADV RESEARCH (CICLO 24–72H)</span>
         </div>
         <h1 class="font-display text-2xl sm:text-4xl font-bold uppercase tracking-tight text-inkPrimary">
-          MAPEO GLOBAL DE INFRAESTRUCTURA <span class="text-amberAccent">ARTEX</span> (8787/TCP &amp; CLÚSTERES OCULTOS)
+          MAPEO GLOBAL DE INFRAESTRUCTURA <span class="text-amberAccent">ARTEX &amp; PENTAGI</span> (4,091 INSTANCIAS)
         </h1>
         <p class="text-sm text-inkSecondary max-w-4xl leading-relaxed">
-          Análisis técnico de <strong class="text-inkPrimary">2,296 consolas autónomas en 8787/TCP</strong> más <strong class="text-crimsonAccent">1,366 nodos ocultos en puertos alternativos</strong> (<code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">80, 443, 8000, 8888, 12345</code>), bifurcaciones rebrandeadas (<strong class="text-inkPrimary">ScopeWeaver, Bob Research Labs, Rich pentest, Algogen</strong>), red de callbacks OOB (<code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">CN=probe.local</code>) y matriz de bloqueo CIDR /32.
+          Análisis técnico de <strong class="text-inkPrimary">3,574 nodos en el clúster principal ARTEX</strong> (<code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">-1898746557</code>), <strong class="text-amberAccent">108 instancias en forks rebrandeados</strong> (<code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">-576220750</code>: ScopeWeaver, Bob Research Labs, Algogen, RAGEX), <strong class="text-crimsonAccent">409 nodos del ecosistema paralelo PentAGI</strong> (<code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">-1596753120</code>), red de callbacks OOB (<code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">CN=probe.local</code>) y matriz de bloqueo CIDR /32.
         </p>
       </div>
 
       <div class="flex flex-wrap items-center gap-2.5 shrink-0">
         <button onclick="openExportModal('wazuh')" class="bg-white hover:bg-amber-50 border border-slate-300 hover:border-amber-500 text-inkPrimary px-3.5 py-2.5 rounded text-xs font-mono font-bold uppercase tracking-wider transition flex items-center gap-2 cursor-pointer shadow-2xs">
           <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-          Exportar Wazuh CDB
+          Exportar Wazuh / MikroTik
         </button>
         <button onclick="openExportModal('suricata')" class="bg-white hover:bg-sky-50 border border-slate-300 hover:border-sky-500 text-inkPrimary px-3.5 py-2.5 rounded text-xs font-mono font-bold uppercase tracking-wider transition flex items-center gap-2 cursor-pointer shadow-2xs">
           <span class="w-2 h-2 rounded-full bg-sky-600"></span>
@@ -181,12 +181,12 @@
     <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
       <div class="card-tactical card-accent-amber p-5 flex flex-col justify-between">
         <div class="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-inkMuted font-semibold">
-          <span>01 // SUPERFICIE TOTAL DETECTADA</span>
-          <span class="text-emeraldAccent bg-emeraldSoft px-2 py-0.5 rounded font-bold">+1,366 OCULTOS</span>
+          <span>01 // SUPERFICIE TOTAL MAPEADA</span>
+          <span class="text-emeraldAccent bg-emeraldSoft px-2 py-0.5 rounded font-bold">3 CLÚSTERES MMH3</span>
         </div>
         <div class="my-3 flex items-baseline gap-2.5">
-          <span class="text-3xl sm:text-4xl font-bold text-inkPrimary tabular-nums">3,662</span>
-          <span class="text-xs text-inkSecondary font-medium">servicios (<strong class="text-amberAccent">2,296</strong> :8787 + <strong class="text-crimsonAccent">1,366</strong> alt)</span>
+          <span class="text-3xl sm:text-4xl font-bold text-inkPrimary tabular-nums">4,091</span>
+          <span class="text-xs text-inkSecondary font-medium">nodos (<strong class="text-amberAccent">3,574</strong> + <strong class="text-inkPrimary">108</strong> + <strong class="text-crimsonAccent">409</strong> PentAGI)</span>
         </div>
         <div class="text-xs font-mono text-inkMuted border-t border-slate-200 pt-2.5 flex justify-between">
           <span>NGINX: 309+ | PYTHON: 5</span>
@@ -246,7 +246,7 @@
         [00] VISTA INTEGRAL
       </button>
       <button onclick="switchMainView('hidden')" id="nav-hidden" class="main-nav-btn bg-white border border-slate-300 text-inkPrimary hover:border-crimson-500 px-4 py-2 rounded font-semibold uppercase tracking-wider cursor-pointer">
-        [01] CLÚSTERES OCULTOS &amp; RED OOB (NUEVO)
+        [01] CLÚSTERES OCULTOS, PENTAGI &amp; RED OOB
       </button>
       <button onclick="switchMainView('report')" id="nav-report" class="main-nav-btn bg-white border border-slate-300 text-inkPrimary hover:border-amber-500 px-4 py-2 rounded font-semibold uppercase tracking-wider cursor-pointer">
         [02] GEO &amp; VARIANTES
@@ -260,38 +260,57 @@
     </nav>
 
     <!-- ===================================================================== -->
-    <!-- MODULE 0 (NEW): INFRAESTRUCTURA OCULTA FUERA DE 8787 & RED OOB        -->
+    <!-- MODULE 0: INFRAESTRUCTURA OCULTA, CRECIMIENTO 24-72H & RED OOB        -->
     <!-- ===================================================================== -->
     <div id="section-hidden" class="space-y-6">
       <section class="card-tactical card-accent-crimson p-5 sm:p-6 space-y-5">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-200 pb-4">
           <div>
             <span class="inline-block text-xs font-mono font-bold uppercase tracking-wider text-crimsonAccent bg-crimsonSoft border border-red-200 px-2.5 py-0.5 rounded mb-1">
-              HALLAZGO CRÍTICO // EVASIÓN DE PUERTO &amp; CAMUFLAJE DE MARCA
+              HALLAZGO CRÍTICO // EVASIÓN DE PUERTO, ECOSISTEMA PENTAGI &amp; BITÁCORA DE CRECIMIENTO
             </span>
             <h2 class="font-display text-xl sm:text-2xl font-bold uppercase text-inkPrimary">
-              1,366 NODOS ARTEX OCULTOS FUERA DE 8787/TCP, FORKS REBRANDEADOS Y RED OOB <code class="font-mono text-crimsonAccent">probe.local</code>
+              4,091 INSTANCIAS GLOBALES: ARTEX OCULTOS (-port:8787), PENTAGI PARALELO Y RED OOB <code class="font-mono text-crimsonAccent">probe.local</code>
             </h2>
             <p class="text-sm text-inkSecondary mt-1 leading-relaxed">
-              Al pivotar mediante huellas estructurales de código y hashes MurmurHash3 de favicon (<code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-300">-1898746557</code> y <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-300">-576220750</code>) excluyendo el puerto <code class="font-mono text-xs">8787</code>, emergió una segunda capa de infraestructura camuflada detrás de proxies inversos Nginx y títulos modificados.
+              Al pivotar por hashes MurmurHash3 de favicon (<code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-300">-1898746557</code>, <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-300">-576220750</code> y <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-300">-1596753120</code>) sin restricción de puerto, se consolidaron tres grandes familias de consolas autónomas impulsadas por LLM y su red compartida de callbacks OOB.
             </p>
           </div>
         </div>
 
-        <!-- 3 DISCOVERY CARDS -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- GROWTH LOG STRIP (24-72H CYCLE TRACKING) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-slate-100/70 border border-slate-200 rounded-md p-3.5">
+          <div class="bg-white border-l-4 border-l-sky-600 border border-slate-200 rounded p-3">
+            <div class="font-mono text-[11px] font-bold text-cyanAccent uppercase">CORTE 01 // PUERTO BASE 8787/TCP</div>
+            <div class="font-bold text-sm text-inkPrimary mt-0.5">2,296 Consolas Iniciales</div>
+            <p class="text-xs text-inkSecondary mt-1">Bloques masivos en Cogent (<code class="font-mono">38.11.173.0/24</code>, 85 nodos) y Netminders (<code class="font-mono">199.167.138.0/24</code>).</p>
+          </div>
+          <div class="bg-white border-l-4 border-l-amber-600 border border-slate-200 rounded p-3">
+            <div class="font-mono text-[11px] font-bold text-amberAccent uppercase">CORTE 02 // PIVOTEO MMH3 (-port:8787)</div>
+            <div class="font-bold text-sm text-inkPrimary mt-0.5">3,574 Nodos (-1898746557) + 108 (-576220750)</div>
+            <p class="text-xs text-inkSecondary mt-1">Granja Lumanex (<code class="font-mono">152.89.170.0/24</code>, 118 nodos), ScopeWeaver (49), AegisLoop (8) y VulnForge.</p>
+          </div>
+          <div class="bg-amber-50/70 border-l-4 border-l-red-600 border border-amber-300 rounded p-3">
+            <div class="font-mono text-[11px] font-bold text-crimsonAccent uppercase">CORTE 03 // 2026-12-15 (ACTUALIZACIÓN)</div>
+            <div class="font-bold text-sm text-inkPrimary mt-0.5">+409 Nodos PentAGI (-1596753120) &amp; Red OOB</div>
+            <p class="text-xs text-inkSecondary mt-1">Ecosistema paralelo <strong>PentAGI</strong> (404), <strong>TESSERACT by Orizon</strong> y 30 listeners TLS <code class="font-mono">CN=probe.local</code>.</p>
+          </div>
+        </div>
+
+        <!-- 4 DISCOVERY CARDS -->
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
           
           <!-- CARD A: LUMANEX / BOB RESEARCH LABS -->
           <div class="bg-slate-50 border border-slate-300 rounded-md p-4 space-y-3">
             <div class="flex items-center justify-between">
               <span class="text-xs font-mono font-bold uppercase text-crimsonAccent bg-crimsonSoft px-2 py-0.5 rounded">CLÚSTER LUMANEX (118 NODOS)</span>
-              <span class="text-xs font-mono text-inkMuted">AS212271 // ITALIA</span>
+              <span class="text-xs font-mono text-inkMuted">AS212271 // IT</span>
             </div>
             <h3 class="font-bold text-base text-inkPrimary">
-              False Flag: "Bob Research Labs: We're coming to root your server!"
+              False Flag: "Bob Research Labs" (Banner de Laboratorio)
             </h3>
             <p class="text-xs sm:text-sm text-inkSecondary leading-relaxed">
-              Granja masiva de <strong>126 servidores</strong> (con <strong>118 nodos concentrados en el bloque <code class="font-mono text-crimsonAccent">152.89.170.0/24</code></strong> de Lumanex Srl) operando en puertos <code class="font-mono">80, 8000 y 12345</code> bajo <code class="font-mono">nginx/1.22.1</code>. Aunque sustituyeron el título por una portada falsa de laboratorio, conservan el esqueleto Next.js (<code class="font-mono text-xs">DOM Hash: -1603685623</code>) y el favicon <code class="font-mono text-xs">-576220750</code>.
+              Granja masiva de <strong>125 servidores</strong> (124 en inglés + 1 en ruso, con <strong>118 nodos concentrados en <code class="font-mono text-crimsonAccent">152.89.170.0/24</code></strong> de Lumanex Srl) operando en <code class="font-mono">80, 8000 y 12345</code> bajo <code class="font-mono">nginx/1.22.1</code> con el mismo esqueleto Next.js (<code class="font-mono text-xs">DOM Hash: -1603685623</code>).
             </p>
             <div class="bg-white border border-slate-200 rounded p-2.5 text-xs font-mono text-inkSecondary space-y-1">
               <div>• Pivote Shodan: <span class="text-cyanAccent font-semibold">http.dom_hash:-1603685623</span></div>
@@ -300,37 +319,57 @@
             </div>
           </div>
 
-          <!-- CARD B: REBRANDED FORKS -->
+          <!-- CARD B: REBRANDED FORKS (-576220750) -->
           <div class="bg-slate-50 border border-slate-300 rounded-md p-4 space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-mono font-bold uppercase text-amberAccent bg-amberSoft px-2 py-0.5 rounded">FORKS PRIVADOS (FAVICON -576220750)</span>
-              <span class="text-xs font-mono text-inkMuted">118 INSTANCIAS</span>
+              <span class="text-xs font-mono font-bold uppercase text-amberAccent bg-amberSoft px-2 py-0.5 rounded">FAVICON -576220750</span>
+              <span class="text-xs font-mono text-inkMuted">108 NODOS</span>
             </div>
             <h3 class="font-bold text-base text-inkPrimary">
-              Marcas Rebrandeadas: ScopeWeaver, Rich pentest, Algogen y RAGEX
+              Forks Rebrandeados: ScopeWeaver, Algogen, RAGEX y Astra
             </h3>
             <p class="text-xs sm:text-sm text-inkSecondary leading-relaxed">
-              El hash de favicon <code class="font-mono text-xs bg-white px-1 border border-slate-300">-576220750</code> actúa como llave maestra que vincula despliegues que cambiaron el nombre visible "ARTEX" por marcas propias para evadir detecciones basadas en título:
+              El hash de favicon <code class="font-mono text-xs bg-white px-1 border border-slate-300">-576220750</code> vincula despliegues que sustituyeron el nombre visible por marcas privadas para evadir detecciones simples por título:
             </p>
             <ul class="bg-white border border-slate-200 rounded p-2.5 text-xs font-mono text-inkSecondary space-y-1.5">
-              <li>• <strong class="text-inkPrimary">ScopeWeaver</strong> — Autonomous Pentest Console (<strong class="text-amberAccent">64 nodos</strong>)</li>
-              <li>• <strong class="text-inkPrimary">Rich pentest</strong> — 自主渗透测试控制台 (<strong class="text-amberAccent">106.55.60.151:8888</strong>, Favicon <code class="text-xs">-1820137088</code>)</li>
-              <li>• <strong class="text-inkPrimary">Algogen</strong> — 自主安全行动控制台 &amp; <strong class="text-inkPrimary">RAGEX · Sign in</strong></li>
-              <li>• <strong class="text-inkPrimary">20 nodos</strong> protegidos tras <code class="text-crimsonAccent">401 Authorization Required</code></li>
+              <li>• <strong class="text-inkPrimary">ScopeWeaver</strong> — Autonomous Console (<strong class="text-amberAccent">49 nodos</strong>)</li>
+              <li>• <strong class="text-inkPrimary">HTTP 401 Authorization Required</strong> (<strong class="text-crimsonAccent">18 nodos</strong>)</li>
+              <li>• <strong class="text-inkPrimary">ARTEX Base / 控制台</strong> (<strong class="text-inkPrimary">11 nodos</strong>)</li>
+              <li>• <strong class="text-inkPrimary">Algogen, RAGEX, Astra, artex5, 潇洒哥渗透系统</strong></li>
             </ul>
           </div>
 
-          <!-- CARD C: OOB CALLBACK & REDIRECTOR NETWORK -->
+          <!-- CARD C: PARALLEL ECOSYSTEM PENTAGI (-1596753120) -->
+          <div class="bg-slate-50 border border-slate-300 rounded-md p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold uppercase text-crimsonAccent bg-crimsonSoft px-2 py-0.5 rounded">ECOSISTEMA PENTAGI</span>
+              <span class="text-xs font-mono text-inkMuted">409 NODOS</span>
+            </div>
+            <h3 class="font-bold text-base text-inkPrimary">
+              Clúster Paralelo: PentAGI &amp; TESSERACT by Orizon
+            </h3>
+            <p class="text-xs sm:text-sm text-inkSecondary leading-relaxed">
+              Pivoteando mediante el favicon <code class="font-mono text-xs bg-white px-1 border border-slate-300">-1596753120</code> emerge una segunda plataforma autónoma desplegada masivamente en paralelo a ARTEX:
+            </p>
+            <ul class="bg-white border border-slate-200 rounded p-2.5 text-xs font-mono text-inkSecondary space-y-1.5">
+              <li>• <strong class="text-inkPrimary">PentAGI / 自动化渗透测试平台</strong> (<strong class="text-crimsonAccent">404 nodos</strong>)</li>
+              <li>• <strong class="text-inkPrimary">老七网络安全</strong> (<strong class="text-amberAccent">3 nodos</strong>)</li>
+              <li>• <strong class="text-inkPrimary">TESSERACT by Orizon</strong> (<strong class="text-inkPrimary">1 nodo</strong>)</li>
+              <li>• <strong class="text-inkPrimary">xhackai</strong> (<strong class="text-inkPrimary">1 nodo</strong>)</li>
+            </ul>
+          </div>
+
+          <!-- CARD D: OOB CALLBACK & REDIRECTOR NETWORK -->
           <div class="bg-slate-50 border border-slate-300 rounded-md p-4 space-y-3">
             <div class="flex items-center justify-between">
               <span class="text-xs font-mono font-bold uppercase text-cyanAccent bg-cyanSoft px-2 py-0.5 rounded">RED DE CALLBACKS OOB</span>
               <span class="text-xs font-mono text-inkMuted">30 NODOS // TLS</span>
             </div>
             <h3 class="font-bold text-base text-inkPrimary">
-              Correlación Criptográfica: <code class="font-mono text-cyanAccent">CN=probe.local</code> &amp; <code class="font-mono text-cyanAccent">X-OOB-Probe</code>
+              Correlación TLS: <code class="font-mono text-cyanAccent">CN=probe.local</code> &amp; <code class="font-mono text-cyanAccent">X-OOB-Probe</code>
             </h3>
             <p class="text-xs sm:text-sm text-inkSecondary leading-relaxed">
-              La inspección profunda de <code class="font-mono">152.89.170.175</code> reveló listeners Python OOB (<code class="font-mono">BaseHTTP/0.6</code>) en puertos <code class="font-mono">8443/9443</code> sirviendo píxeles tracking <code class="font-mono">image/png</code> (70 bytes), cabecera <code class="font-mono text-crimsonAccent">X-OOB-Probe</code>, certificados <code class="font-mono">sslip.io</code> y redireccionadores <code class="font-mono">i44726-redir</code>.
+              Listeners Python OOB (<code class="font-mono">BaseHTTP/0.6</code>) en puertos <code class="font-mono">8443/9443</code> sirviendo píxeles tracking <code class="font-mono">image/png</code> (70 bytes), cabecera <code class="font-mono text-crimsonAccent">X-OOB-Probe</code>, certificados <code class="font-mono">sslip.io</code> y redireccionadores <code class="font-mono">i44726-redir</code>.
             </p>
             <div class="bg-white border border-slate-200 rounded p-2.5 text-xs font-mono text-inkSecondary space-y-1">
               <div>• Pivote TLS: <span class="text-cyanAccent font-semibold">ssl.cert.subject.cn:"probe.local"</span> (30 hosts)</div>
@@ -353,7 +392,7 @@
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-xs bg-amber-600"></span>
             <h2 class="font-display text-base sm:text-lg font-bold uppercase tracking-wider text-inkPrimary">
-              DISTRIBUCIÓN GEOGRÁFICA GLOBAL (44+ PAÍSES · UNIVERSO 8787/TCP: 2,296)
+              DISTRIBUCIÓN GEOGRÁFICA GLOBAL (44+ PAÍSES · SUPERFICIE TOTAL: 4,091)
             </h2>
           </div>
           <span class="text-xs font-mono text-inkMuted">Clic en un país para filtrar IOCs en la matriz</span>
@@ -413,16 +452,16 @@
 
           <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-200 text-center font-mono text-xs">
             <div class="bg-slate-100 border border-slate-200 rounded p-2">
-              <div class="text-inkMuted text-[11px]">FAVICON OFICIAL</div>
+              <div class="text-inkMuted text-[11px]">ARTEX PRINCIPAL</div>
               <div class="text-inkPrimary font-bold">-1898746557</div>
             </div>
             <div class="bg-slate-100 border border-slate-200 rounded p-2">
-              <div class="text-inkMuted text-[11px]">FAVICON FORKS</div>
-              <div class="text-crimsonAccent font-bold">-576220750</div>
+              <div class="text-inkMuted text-[11px]">FORKS REBRAND</div>
+              <div class="text-amberAccent font-bold">-576220750</div>
             </div>
             <div class="bg-slate-100 border border-slate-200 rounded p-2">
-              <div class="text-inkMuted text-[11px]">CERTIFICADO OOB</div>
-              <div class="text-cyanAccent font-bold">CN=probe.local</div>
+              <div class="text-inkMuted text-[11px]">PENTAGI CLÚSTER</div>
+              <div class="text-crimsonAccent font-bold">-1596753120</div>
             </div>
           </div>
         </div>
@@ -431,16 +470,16 @@
         <div class="card-tactical p-5 flex flex-col justify-between space-y-4">
           <div class="flex flex-wrap items-start justify-between gap-2">
             <div>
-              <span class="text-xs font-mono text-cyanAccent uppercase tracking-wider font-bold block">02 // ECOSISTEMA DE FORKS Y MÓDULOS (N=3,662)</span>
+              <span class="text-xs font-mono text-cyanAccent uppercase tracking-wider font-bold block">02 // ECOSISTEMA DE FORKS Y MÓDULOS (N=4,091)</span>
               <h3 class="font-display text-lg font-bold text-inkPrimary uppercase tracking-wide mt-0.5">
-                VARIANTES ESPECIALIZADAS &amp; REBRANDINGS OCULTOS
+                VARIANTES ESPECIALIZADAS, FORKS Y ECOSISTEMA PENTAGI
               </h3>
               <p class="text-xs text-inkSecondary mt-1">
-                Idiomas base (:8787): Chino (<strong class="text-inkPrimary">1,669</strong>), Inglés (<strong class="text-inkPrimary">324</strong>), Coreano (<strong class="text-inkPrimary">286</strong>) + localizaciones (<span class="text-cyanAccent font-semibold">ID: 3, RU: 2, PT: 1, JA: 1</span>).
+                Consolas base (-1898746557): Chino (<strong class="text-inkPrimary">2,384</strong>), Coreano (<strong class="text-inkPrimary">398</strong>), Inglés (<strong class="text-inkPrimary">392</strong>) + PentAGI (<strong class="text-crimsonAccent">404</strong>) + localizaciones (<span class="text-cyanAccent font-semibold">RU, PT, JA, ID</span>).
               </p>
             </div>
             <button onclick="toggleAllVariants()" id="toggleVariantsBtn" class="bg-sky-50 hover:bg-sky-100 border border-sky-300 text-cyanAccent px-3 py-1.5 rounded text-xs font-mono font-bold uppercase cursor-pointer">
-              VER TODAS LAS VARIANTES (+10)
+              VER TODAS LAS VARIANTES (+14)
             </button>
           </div>
 
@@ -455,84 +494,89 @@
               </thead>
               <tbody class="divide-y divide-slate-200">
                 <tr class="bg-red-50/50">
-                  <td class="py-2.5 px-3 font-mono text-crimsonAccent font-bold">Bob Research Labs: We're coming to root your server!</td>
-                  <td class="py-2.5 px-3 text-center font-mono text-crimsonAccent font-bold">126</td>
-                  <td class="py-2.5 px-3 text-inkSecondary">False flag en Lumanex (118 en 152.89.170.0/24) · Favicon -576220750</td>
+                  <td class="py-2.5 px-3 font-mono text-crimsonAccent font-bold">PentAGI / PentAGI - 自动化渗透测试平台</td>
+                  <td class="py-2.5 px-3 text-center font-mono text-crimsonAccent font-bold">404</td>
+                  <td class="py-2.5 px-3 text-inkSecondary">Ecosistema autónomo paralelo · Favicon -1596753120 (402 EN + 2 CN)</td>
+                </tr>
+                <tr class="bg-red-50/40">
+                  <td class="py-2.5 px-3 font-mono text-crimsonAccent font-bold">Bob Research Labs (Banner Laboratorio EN + RU)</td>
+                  <td class="py-2.5 px-3 text-center font-mono text-crimsonAccent font-bold">125</td>
+                  <td class="py-2.5 px-3 text-inkSecondary">False flag en Lumanex (118 en 152.89.170.0/24) · 124 EN + 1 RU</td>
                 </tr>
                 <tr class="bg-amber-50/50">
                   <td class="py-2.5 px-3 font-mono text-amberAccent font-bold">ScopeWeaver — Autonomous Penetration Testing Console</td>
-                  <td class="py-2.5 px-3 text-center font-mono text-amberAccent font-bold">64</td>
+                  <td class="py-2.5 px-3 text-center font-mono text-amberAccent font-bold">49</td>
                   <td class="py-2.5 px-3 text-inkSecondary">Fork rebrandeado completo · Favicon -576220750</td>
                 </tr>
                 <tr>
+                  <td class="py-2.5 px-3 font-mono text-inkPrimary font-semibold">Autonomous Pentest Agent — 自主渗透测试控制台</td>
+                  <td class="py-2.5 px-3 text-center font-mono text-inkPrimary font-bold">41</td>
+                  <td class="py-2.5 px-3 text-inkSecondary">Fork orientado a agentes autónomos · Favicon -1898746557</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-mono text-inkPrimary font-semibold">ARTEX-Pro / 渗透工作台 / 一号ARTEX / ARTEX-MoYa</td>
+                  <td class="py-2.5 px-3 text-center font-mono text-inkPrimary font-bold">44</td>
+                  <td class="py-2.5 px-3 text-inkSecondary">Compilaciones privadas: ARTEX-Pro (13), 渗透工作台 (13), 一号ARTEX (10), MoYa (8)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-mono text-cyanAccent font-semibold">AegisLoop — 攻防安全运营 (CN / EN / KR)</td>
+                  <td class="py-2.5 px-3 text-center font-mono text-inkPrimary font-bold">8</td>
+                  <td class="py-2.5 px-3 text-inkSecondary">Plataforma de operaciones ofensivas/defensivas (5 CN + 2 EN + 1 KR)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-mono text-amberAccent font-semibold">Qing v2.2.7 / v2.4.9 / v2.4.11</td>
+                  <td class="py-2.5 px-3 text-center font-mono text-inkPrimary font-bold">5</td>
+                  <td class="py-2.5 px-3 text-inkSecondary">Rama versionada privada sobre motor ARTEX (-1898746557)</td>
+                </tr>
+                <!-- FILAS EXPANDIBLES -->
+                <tr class="extra-variant-row hidden">
+                  <td class="py-2.5 px-3 font-mono text-crimsonAccent font-semibold">ARTEX — mailops 控制台</td>
+                  <td class="py-2.5 px-3 text-center font-mono text-inkPrimary font-bold">4</td>
+                  <td class="py-2.5 px-3 text-inkSecondary">Módulo de operaciones de correo y campañas</td>
+                </tr>
+                <tr class="extra-variant-row hidden">
                   <td class="py-2.5 px-3 font-mono text-inkPrimary font-semibold">Rich pentest — 自主渗透测试控制台</td>
                   <td class="py-2.5 px-3 text-center font-mono text-inkPrimary font-bold">1</td>
                   <td class="py-2.5 px-3 text-inkSecondary">106.55.60.151:8888 (Tencent Cloud) · Favicon -1820137088</td>
                 </tr>
-                <tr>
-                  <td class="py-2.5 px-3 font-mono text-inkPrimary font-semibold">Algogen — 自主安全行动控制台 / RAGEX · Sign in</td>
-                  <td class="py-2.5 px-3 text-center font-mono text-inkPrimary font-bold">2</td>
+                <tr class="extra-variant-row hidden">
+                  <td class="py-2.5 px-3 font-mono text-inkPrimary font-semibold">Algogen / RAGEX / Astra / artex5 / 潇洒哥渗透系统</td>
+                  <td class="py-2.5 px-3 text-center font-mono text-inkPrimary font-bold">5</td>
                   <td class="py-2.5 px-3 text-inkSecondary">Forks privados compartiendo Favicon -576220750</td>
                 </tr>
-                <tr>
-                  <td class="py-2.5 px-3 font-mono text-amberAccent font-semibold">ARTEX-HYDRA：自主渗透与自适应编排控制台</td>
+                <tr class="extra-variant-row hidden">
+                  <td class="py-2.5 px-3 font-mono text-cyanAccent font-semibold">TESSERACT by Orizon / 老七网络安全 (3) / xhackai</td>
+                  <td class="py-2.5 px-3 text-center font-mono text-inkPrimary font-bold">5</td>
+                  <td class="py-2.5 px-3 text-inkSecondary">Derivados del clúster PentAGI (-1596753120)</td>
+                </tr>
+                <tr class="extra-variant-row hidden">
+                  <td class="py-2.5 px-3 font-mono text-amberAccent font-semibold">VulnForge — ARL 驱动 AI 深度漏洞挖掘作战台</td>
                   <td class="py-2.5 px-3 text-center font-mono text-inkPrimary font-bold">1</td>
-                  <td class="py-2.5 px-3 text-inkSecondary">Orquestación adaptativa multi-agente</td>
-                </tr>
-                <tr>
-                  <td class="py-2.5 px-3 font-mono text-cyanAccent font-semibold">ARTEX-IOT — IoT 固件漏洞挖掘控制台</td>
-                  <td class="py-2.5 px-3 text-center font-mono text-inkPrimary font-bold">2</td>
-                  <td class="py-2.5 px-3 text-inkSecondary">Extracción y auditoría de firmware IoT</td>
-                </tr>
-                <tr>
-                  <td class="py-2.5 px-3 font-mono text-crimsonAccent font-semibold">ARTEX — mailops 控制台</td>
-                  <td class="py-2.5 px-3 text-center font-mono text-inkPrimary font-bold">2</td>
-                  <td class="py-2.5 px-3 text-inkSecondary">Operaciones de correo / campañas phishing</td>
-                </tr>
-                <!-- FILAS EXPANDIBLES -->
-                <tr class="extra-variant-row hidden">
-                  <td class="py-2.5 px-3 font-mono text-emeraldAccent font-semibold">GOPHER-ARTEX 1.0 — 自主渗透测试控制台</td>
-                  <td class="py-2.5 px-3 text-center font-mono text-inkPrimary font-bold">1</td>
-                  <td class="py-2.5 px-3 text-inkSecondary">Implementación o wrapper en Go</td>
+                  <td class="py-2.5 px-3 text-inkSecondary">Integración con ARL (Asset Reconnaissance Lighthouse)</td>
                 </tr>
                 <tr class="extra-variant-row hidden">
-                  <td class="py-2.5 px-3 font-mono text-inkPrimary font-semibold">ARTEX-Pro (3) / ARTEX ProMax (1)</td>
-                  <td class="py-2.5 px-3 text-center font-mono text-emeraldAccent font-bold">4</td>
-                  <td class="py-2.5 px-3 text-inkSecondary">Compilaciones modificadas privadas</td>
-                </tr>
-                <tr class="extra-variant-row hidden">
-                  <td class="py-2.5 px-3 font-mono text-inkPrimary font-semibold">ARTEX MOD / artex-mx / 探索工作台</td>
+                  <td class="py-2.5 px-3 font-mono text-emeraldAccent font-semibold">ARTEX-HYDRA / ARTEX-REA / GOPHER-ARTEX 1.0</td>
                   <td class="py-2.5 px-3 text-center font-mono text-inkPrimary font-bold">3</td>
-                  <td class="py-2.5 px-3 text-inkSecondary">Forks personalizados y workspace de exploración</td>
+                  <td class="py-2.5 px-3 text-inkSecondary">Orquestación adaptativa (HYDRA), ingeniería inversa (REA) y wrapper Go</td>
                 </tr>
                 <tr class="extra-variant-row hidden">
-                  <td class="py-2.5 px-3 font-mono text-inkPrimary font-semibold">ARTEX · 访问验证 / ARTEX Restricted / 401 Basic Auth</td>
-                  <td class="py-2.5 px-3 text-center font-mono text-inkPrimary font-bold">23</td>
-                  <td class="py-2.5 px-3 text-inkSecondary">Instancias con validación previa o Basic Auth</td>
+                  <td class="py-2.5 px-3 font-mono text-inkPrimary font-semibold">CodeAudit / BEHEMOTH / ARGUS / EyeOfG0d / OFFSEC PRO</td>
+                  <td class="py-2.5 px-3 text-center font-mono text-inkPrimary font-bold">5</td>
+                  <td class="py-2.5 px-3 text-inkSecondary">Forks especializados de auditoría de código y red team</td>
                 </tr>
                 <tr class="extra-variant-row hidden">
-                  <td class="py-2.5 px-3 font-mono text-amberAccent font-semibold">ARTEX — Artifact Exchange</td>
-                  <td class="py-2.5 px-3 text-center font-mono text-inkPrimary font-bold">1</td>
-                  <td class="py-2.5 px-3 text-inkSecondary">Módulo de intercambio de artefactos/payloads</td>
-                </tr>
-                <tr class="extra-variant-row hidden">
-                  <td class="py-2.5 px-3 font-mono text-cyanAccent font-semibold">ARTEX — Konsol Uji / Pengujian Penetrasi Otonom (ID)</td>
-                  <td class="py-2.5 px-3 text-center font-mono text-emeraldAccent font-bold">3</td>
-                  <td class="py-2.5 px-3 text-inkSecondary">Localización Indonesio (3 nodos activos)</td>
-                </tr>
-                <tr class="extra-variant-row hidden">
-                  <td class="py-2.5 px-3 font-mono text-cyanAccent font-semibold">ARTEX — консоль автономного тестирования (RU)</td>
-                  <td class="py-2.5 px-3 text-center font-mono text-emeraldAccent font-bold">2</td>
-                  <td class="py-2.5 px-3 text-inkSecondary">Localización Ruso (2 nodos activos)</td>
-                </tr>
-                <tr class="extra-variant-row hidden">
-                  <td class="py-2.5 px-3 font-mono text-cyanAccent font-semibold">Localizaciones PT (1) y JA (1)</td>
+                  <td class="py-2.5 px-3 font-mono text-crimsonAccent font-semibold">H2ok Lab (1) / YamiFool Labs (1)</td>
                   <td class="py-2.5 px-3 text-center font-mono text-inkPrimary font-bold">2</td>
-                  <td class="py-2.5 px-3 text-inkSecondary">Portugués (BR/PT) y Japonés</td>
+                  <td class="py-2.5 px-3 text-inkSecondary">Clones secundarios usando el mismo false flag de Bob Research Labs</td>
                 </tr>
                 <tr class="extra-variant-row hidden">
-                  <td class="py-2.5 px-3 font-mono text-inkMuted">Estándar Base (CN: 1,656 · EN: 317 · KR: 286 · Alt: 1,173)</td>
-                  <td class="py-2.5 px-3 text-center font-mono text-amberAccent font-bold">3,432</td>
+                  <td class="py-2.5 px-3 font-mono text-inkPrimary font-semibold">401 Authorization Required / Console / 控制台</td>
+                  <td class="py-2.5 px-3 text-center font-mono text-inkPrimary font-bold">88</td>
+                  <td class="py-2.5 px-3 text-inkSecondary">Instancias protegidas con Basic Auth (18) o títulos genéricos Console (70)</td>
+                </tr>
+                <tr class="extra-variant-row hidden">
+                  <td class="py-2.5 px-3 font-mono text-inkMuted">Estándar Base ARTEX (CN: 2,395 · KR: 398 · EN: 392 · Otros: 147)</td>
+                  <td class="py-2.5 px-3 text-center font-mono text-amberAccent font-bold">3,332</td>
                   <td class="py-2.5 px-3 text-inkMuted">Consolas base ARTEX en :8787 y puertos alternativos</td>
                 </tr>
               </tbody>
@@ -668,9 +712,9 @@
     <section class="card-tactical p-5 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span class="text-xs font-mono text-amberAccent uppercase tracking-wider font-bold block">DETECCIÓN ACTIVA EN RED Y SIEM (PUBLICATION RULESET v2.2)</span>
+          <span class="text-xs font-mono text-amberAccent uppercase tracking-wider font-bold block">DETECCIÓN ACTIVA EN RED Y SIEM (PUBLICATION RULESET v2.4)</span>
           <h3 class="font-display text-lg font-bold text-inkPrimary uppercase tracking-wide">
-            FIRMAS SURICATA IDS (CONSOLAS 8787/80/8000/8888/12345 &amp; CALLBACKS OOB)
+            FIRMAS SURICATA IDS (ARTEX, FORKS, PENTAGI PARALELO &amp; CALLBACKS OOB)
           </h3>
         </div>
         <div class="flex gap-2 font-mono">
@@ -678,7 +722,7 @@
             COPIAR SURICATA
           </button>
           <button onclick="openExportModal('wazuh')" class="bg-white hover:bg-emerald-50 border border-slate-300 hover:border-emerald-600 text-emeraldAccent px-3.5 py-2 rounded text-xs font-bold uppercase cursor-pointer">
-            VER CDB COMPLETA
+            VER CDB / MIKROTIK
           </button>
         </div>
       </div>
@@ -686,10 +730,13 @@
       <pre id="suricataBlock" class="bg-slate-900 text-slate-100 rounded-md border border-slate-700 p-4 text-xs font-mono overflow-x-auto leading-relaxed"><code># 1. Detección de tráfico saliente hacia el puerto por defecto de consolas ARTEX (8787/TCP)
 alert tcp $HOME_NET any -&gt; $EXTERNAL_NET 8787 (msg:"ARTEX // Conexion Saliente hacia Puerto Default C2 (8787)"; flow:established,to_server; threshold:type limit, track by_src, count 1, seconds 300; classtype:trojan-activity; sid:9100879; rev:2;)
 
-# 2. Detección de interfaz web ARTEX o forks rebrandeados (ScopeWeaver, Bob Research Labs, Rich pentest)
-alert tcp any any -&gt; $HOME_NET any (msg:"ARTEX // Deteccion de Interfaz Web Next.js o Fork Rebrandeado"; flow:established,to_client; content:"_next/static"; pcre:"/(ARTEX|ScopeWeaver|Bob Research Labs|Rich pentest|Algogen|\/api\/pentest)/i"; classtype:attempted-recon; sid:9100878; rev:2;)
+# 2. Detección de interfaz web ARTEX o forks rebrandeados (ScopeWeaver, Bob Research Labs, AegisLoop, VulnForge)
+alert tcp any any -&gt; $HOME_NET any (msg:"ARTEX // Deteccion de Interfaz Web Next.js o Fork Rebrandeado"; flow:established,to_client; content:"_next/static"; pcre:"/(ARTEX|ScopeWeaver|Bob Research Labs|Rich pentest|Algogen|AegisLoop|VulnForge|\/api\/pentest)/i"; classtype:attempted-recon; sid:9100878; rev:3;)
 
-# 3. Detección de callbacks OOB hacia listeners Python asociados a campañas ARTEX (X-OOB-Probe / probe.local)
+# 3. Detección del ecosistema paralelo PentAGI / TESSERACT by Orizon (-1596753120)
+alert http any any -&gt; $HOME_NET any (msg:"PENTAGI // Deteccion de Consola Autonoma PentAGI o Derivados"; flow:established,to_client; http.response_body; pcre:"/(PentAGI|TESSERACT by Orizon|xhackai)/i"; classtype:attempted-recon; sid:9100881; rev:1;)
+
+# 4. Detección de callbacks OOB hacia listeners Python asociados a campañas ARTEX (X-OOB-Probe / probe.local)
 alert http $EXTERNAL_NET any -&gt; $HOME_NET any (msg:"ARTEX // Respuesta de Callback Listener OOB (X-OOB-Probe)"; flow:established,to_client; http.header; content:"X-OOB-Probe"; classtype:trojan-activity; sid:9100880; rev:1;)</code></pre>
     </section>
 
@@ -699,10 +746,10 @@ alert http $EXTERNAL_NET any -&gt; $HOME_NET any (msg:"ARTEX // Respuesta de Cal
   <footer class="border-t border-slate-300 bg-white mt-8 py-4 px-4 sm:px-6 text-xs font-mono text-inkMuted">
     <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
       <div class="flex items-center gap-3">
-        <span class="text-inkSecondary font-semibold">ARTEX THREAT INTELLIGENCE REPORT &amp; PREVENTION MATRIX // CORTE 2026.12.12 (v2.2)</span>
+        <span class="text-inkSecondary font-semibold">ARTEX &amp; PENTAGI THREAT INTELLIGENCE REPORT // CORTE 2026.12.15 (v2.4)</span>
         <span class="text-slate-400 select-none tracking-widest">[SIG_ID: YADV]</span>
       </div>
-      <div class="text-inkSecondary">USO EXCLUSIVO SOC / BLUE TEAM / CTI RESEARCH (N=3,662)</div>
+      <div class="text-inkSecondary">USO EXCLUSIVO SOC / BLUE TEAM / CTI RESEARCH (N=4,091)</div>
     </div>
   </footer>
 
@@ -721,7 +768,8 @@ alert http $EXTERNAL_NET any -&gt; $HOME_NET any (msg:"ARTEX // Respuesta de Cal
 
       <div class="flex flex-wrap gap-2 text-xs font-mono">
         <button onclick="switchModalTab('wazuh')" id="tabWazuh" class="bg-slate-900 text-white font-bold px-3 py-1.5 rounded uppercase cursor-pointer">Wazuh CDB List</button>
-        <button onclick="switchModalTab('firewall')" id="tabFirewall" class="bg-white border border-slate-300 text-inkPrimary px-3 py-1.5 rounded font-semibold uppercase cursor-pointer">Firewall / pfSense / MikroTik</button>
+        <button onclick="switchModalTab('mikrotik')" id="tabMikrotik" class="bg-white border border-slate-300 text-inkPrimary px-3 py-1.5 rounded font-semibold uppercase cursor-pointer">MikroTik (.rsc)</button>
+        <button onclick="switchModalTab('firewall')" id="tabFirewall" class="bg-white border border-slate-300 text-inkPrimary px-3 py-1.5 rounded font-semibold uppercase cursor-pointer">Firewall / pfSense</button>
         <button onclick="switchModalTab('suricata')" id="tabSuricata" class="bg-white border border-slate-300 text-inkPrimary px-3 py-1.5 rounded font-semibold uppercase cursor-pointer">Suricata IP Dataset</button>
       </div>
 
@@ -731,7 +779,10 @@ alert http $EXTERNAL_NET any -&gt; $HOME_NET any (msg:"ARTEX // Respuesta de Cal
 
       <textarea id="exportTextarea" readonly rows="12" class="w-full bg-slate-900 text-emerald-400 border border-slate-700 rounded p-3 text-xs font-mono outline-none resize-none"></textarea>
 
-      <div class="flex justify-end gap-3 pt-2">
+      <div class="flex flex-wrap justify-end gap-3 pt-2">
+        <button onclick="downloadMikroTikRSC()" class="bg-white hover:bg-slate-100 border border-slate-300 text-inkPrimary font-mono font-bold px-4 py-2 rounded text-xs uppercase tracking-wider cursor-pointer">
+          DESCARGAR MIKROTIK (.RSC)
+        </button>
         <button onclick="copyExportTextarea()" class="bg-amber-600 hover:bg-amber-700 text-white font-mono font-bold px-4 py-2 rounded text-xs uppercase tracking-wider cursor-pointer">
           COPIAR AL PORTAPAPELES
         </button>
@@ -746,7 +797,7 @@ alert http $EXTERNAL_NET any -&gt; $HOME_NET any (msg:"ARTEX // Respuesta de Cal
   </div>
 
   <script>
-    // 1. Facetas globales de Shodan (Universo actualizado: 2,296 en :8787 + 119 Lumanex IT)
+    // 1. Facetas globales de Shodan (Universo actualizado: 4,091 instancias globales)
     const globalShodanCountries = [
       { code: "US", name: "Estados Unidos", count: 848, highlight: true },
       { code: "HK", name: "Hong Kong", count: 392, highlight: false },
@@ -819,7 +870,7 @@ alert http $EXTERNAL_NET any -&gt; $HOME_NET any (msg:"ARTEX // Respuesta de Cal
       { id: 43, ip: "5.196.83.116", mask: "/32", nodes: 1, country: "ES", countryName: "España", region: "EU", provider: "OVH / EU Cloud Infrastructure", policy: "MONITOREO /32", severity: "MEDIO", status: "MONITOREADO", signature: "Muestra EU (296 nodos ES) // DOM Hash -2025233738 :8787" },
       { id: 44, ip: "5.180.98.79", mask: "/32", nodes: 1, country: "DE", countryName: "Alemania", region: "EU", provider: "DE VPS / Cloud Hosting", policy: "MONITOREO /32", severity: "MEDIO", status: "MONITOREADO", signature: "Muestra EU (82 nodos DE) // Favicon -1898746557 :8787" },
 
-      // --- NODOS DETECTADOS EN CORTES 2026-12-11 & 2026-12-12 (DELTA +229 INSTANCIAS) ---
+      // --- NODOS DETECTADOS EN CORTES 2026-12-11 & 2026-12-15 (DELTA +229 INSTANCIAS) ---
       { id: 45, ip: "5.39.13.16/28", mask: "/28", nodes: 3, country: "FR", countryName: "Francia", region: "EU", provider: "OVH SAS (AS16276)", policy: "BLOQUEO CIDR", severity: "ALTO", status: "BLOQUEADO", isNew: true, signature: "[NUEVO] Subred OVH (.21, .24, .25) // Consola Next.js ARTEX :8787" },
       { id: 46, ip: "23.252.112.64/29", mask: "/29", nodes: 2, country: "US", countryName: "Estados Unidos", region: "US", provider: "US VPS Hosting Block", policy: "BLOQUEO CIDR", severity: "ALTO", status: "BLOQUEADO", isNew: true, signature: "[NUEVO] Subred contigua (.66, .68) // Consola ARTEX :8787" },
       { id: 47, ip: "1.14.104.208", mask: "/32", nodes: 1, country: "CN", countryName: "China", region: "CN", provider: "Tencent Cloud (AS45090)", policy: "MONITOREO /32", severity: "MEDIO", status: "MONITOREADO", isNew: true, signature: "[NUEVO] Instancia efímera Tencent Cloud // ARTEX :8787" },
@@ -862,7 +913,7 @@ alert http $EXTERNAL_NET any -&gt; $HOME_NET any (msg:"ARTEX // Respuesta de Cal
     // 3. Catálogo completo de las 32 vulnerabilidades (CVEs)
     const cveDataset = [
       { cve: "CVE-2023-44487", hosts: 20, cvss: "7.5 HIGH", sev: "ALTO", cat: "NGINX", comp: "Nginx HTTP/2", desc: "HTTP/2 Rapid Reset: Agotamiento de recursos y denegación de servicio mediante cancelación masiva de streams." },
-      { cve: "CVE-2025-23419", hosts: 18, cvss: "5.3 MED", sev: "MEDIO", sev: "MEDIO", cat: "NGINX", comp: "Nginx TLS / SNI", desc: "Bypass de validación de certificados de cliente TLS mediante reutilización de sesiones entre bloques de servidor SNI." },
+      { cve: "CVE-2025-23419", hosts: 18, cvss: "5.3 MED", sev: "MEDIO", cat: "NGINX", comp: "Nginx TLS / SNI", desc: "Bypass de validación de certificados de cliente TLS mediante reutilización de sesiones entre bloques de servidor SNI." },
       { cve: "CVE-2026-4519", hosts: 3, cvss: "8.8 HIGH", sev: "CRITICO", cat: "INJ", comp: "Python webbrowser / OS", desc: "Inyección de argumentos en el módulo webbrowser de Python; permite ejecución de comandos arbitrarios si se procesan URLs no saneadas." },
       { cve: "CVE-2026-6100", hosts: 3, cvss: "7.5 HIGH", sev: "ALTO", cat: "DOS", comp: "Python ssl / TLS", desc: "Lectura excesiva de memoria (Memory Over-read) al procesar certificados X.509 malformados durante el handshake TLS." },
       { cve: "CVE-2026-2671", hosts: 2, cvss: "7.5 HIGH", sev: "ALTO", cat: "DOS", comp: "Python asyncio / HTTP", desc: "Agotamiento de memoria (OOM) en el bucle de eventos asyncio frente a conexiones HTTP fragmentadas." },
@@ -1158,7 +1209,7 @@ alert http $EXTERNAL_NET any -&gt; $HOME_NET any (msg:"ARTEX // Respuesta de Cal
       const title = document.getElementById('modalTitle');
       const desc = document.getElementById('modalDesc');
 
-      ['tabWazuh', 'tabFirewall', 'tabSuricata'].forEach(id => {
+      ['tabWazuh', 'tabMikrotik', 'tabFirewall', 'tabSuricata'].forEach(id => {
         const el = document.getElementById(id);
         el.classList.remove('bg-slate-900', 'text-white', 'font-bold');
         el.classList.add('bg-white', 'border', 'border-slate-300', 'text-inkPrimary', 'font-semibold');
@@ -1170,11 +1221,20 @@ alert http $EXTERNAL_NET any -&gt; $HOME_NET any (msg:"ARTEX // Respuesta de Cal
         title.textContent = 'WAZUH CDB LIST // ARTEX-IOCS';
         desc.innerHTML = 'Copia este contenido en <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded border border-slate-300 text-inkPrimary">/var/ossec/etc/lists/artex-iocs</code> y compila con <code class="font-mono text-amberAccent font-bold">wazuh-makelists</code>.';
         textarea.value = iocDataset.map(i => `${i.ip}:${i.policy.toLowerCase().replace(/\s+/g, '_')}_${i.country.toLowerCase()}`).join('\n');
+      } else if (tab === 'mikrotik') {
+        document.getElementById('tabMikrotik').classList.add('bg-slate-900', 'text-white', 'font-bold');
+        document.getElementById('tabMikrotik').classList.remove('bg-white', 'border', 'border-slate-300', 'text-inkPrimary', 'font-semibold');
+        title.textContent = 'MIKROTIK ROUTEROS // ADDRESS-LIST (.RSC)';
+        desc.innerHTML = 'Importa este script en tu MikroTik RouterOS (<code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded border border-slate-300 text-inkPrimary">/import file-name=artex_mikrotik_blocklist.rsc</code>) para bloquear la lista <code class="font-mono text-amberAccent font-bold">ARTEX_CTI_BLOCK</code>.';
+        const lines = iocDataset
+          .filter(i => i.policy.startsWith('BLOQUEO'))
+          .map(i => `add list=ARTEX_CTI_BLOCK address=${i.ip} comment="${i.country} - ${i.provider.replace(/"/g, '')}"`);
+        textarea.value = `# ARTEX CTI 2026 v2.4 - MikroTik RouterOS Address List (2026-12-15)\n/ip firewall address-list\n${lines.join('\n')}`;
       } else if (tab === 'firewall') {
         document.getElementById('tabFirewall').classList.add('bg-slate-900', 'text-white', 'font-bold');
         document.getElementById('tabFirewall').classList.remove('bg-white', 'border', 'border-slate-300', 'text-inkPrimary', 'font-semibold');
         title.textContent = 'FIREWALL BLOCKLIST // CIDRs + HOSTS /32';
-        desc.textContent = 'Lista limpia de rangos CIDR de VPS e IPs individuales /32 para importar en pfSense pfBlockerNG, Palo Alto EDL, Fortinet o MikroTik.';
+        desc.textContent = 'Lista limpia de rangos CIDR de VPS e IPs individuales /32 para importar en pfSense pfBlockerNG, Palo Alto EDL o Fortinet.';
         textarea.value = iocDataset
           .filter(i => i.policy.startsWith('BLOQUEO'))
           .map(i => `${i.ip} # ${i.country} - ${i.provider}`)
@@ -1189,6 +1249,21 @@ alert http $EXTERNAL_NET any -&gt; $HOME_NET any (msg:"ARTEX // Respuesta de Cal
           .map(i => `${i.ip},1,${i.severity === 'CRITICO' ? '100' : '85'}`)
           .join('\n');
       }
+    }
+
+    function downloadMikroTikRSC() {
+      const lines = iocDataset
+        .filter(i => i.policy.startsWith('BLOQUEO'))
+        .map(i => `add list=ARTEX_CTI_BLOCK address=${i.ip} comment="${i.country} - ${i.provider.replace(/"/g, '')}"`);
+      const content = `# ARTEX CTI 2026 v2.4 - MikroTik RouterOS Address List (2026-12-15)\n/ip firewall address-list\n${lines.join('\n')}\n`;
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'artex_mikrotik_blocklist_2026_12_15.rsc';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('Script MikroTik (.rsc) descargado');
     }
 
     function copyExportTextarea() {
@@ -1214,11 +1289,11 @@ alert http $EXTERNAL_NET any -&gt; $HOME_NET any (msg:"ARTEX // Respuesta de Cal
       const encodedUri = encodeURI(csvContent);
       const link = document.createElement("a");
       link.setAttribute("href", encodedUri);
-      link.setAttribute("download", "ARTEX_CTI_PUBLICATION_MATRIX_v2_2_2026_12_12.csv");
+      link.setAttribute("download", "ARTEX_CTI_PUBLICATION_MATRIX_v2_4_2026_12_15.csv");
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      showToast('Archivo CSV v2.2 generado y descargado');
+      showToast('Archivo CSV v2.4 generado y descargado');
     }
 
     let toastTimeout;
@@ -1240,7 +1315,7 @@ alert http $EXTERNAL_NET any -&gt; $HOME_NET any (msg:"ARTEX // Respuesta de Cal
       });
       document.getElementById('toggleVariantsBtn').textContent = variantsExpanded
         ? 'OCULTAR ADICIONALES'
-        : 'VER TODAS LAS VARIANTES (+10)';
+        : 'VER TODAS LAS VARIANTES (+14)';
     }
 
     renderCountryTelemetry();
